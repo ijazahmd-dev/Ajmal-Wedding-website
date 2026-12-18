@@ -1,0 +1,1059 @@
+/* Local font-face fallbacks so typography works reliably both offline and online */
+@font-face {
+  font-display: swap;
+  font-family: 'wf_ced5802bdd1a4657a1c0e2161';
+  src: url('fonts/calmius.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'din-next-w01-light';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/din-next-w01-light.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'avenir-lt-w01_35-light1475496';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/avenir-lt-light.woff2') format('woff2');
+}
+
+/* Lenis smooth scroll styles */
+html.lenis,
+html.lenis body {
+  height: auto !important;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip !important;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Prevent horizontal overflow without trapping body as an inner scroll container */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+  height: auto !important;
+  min-height: 100%;
+}
+
+body {
+  overflow-y: visible !important;
+}
+
+/* Landing page full-bleed dark brown background */
+body[data-page="index"] {
+  background-color: #332d2b;
+  min-height: 100vh;
+}
+
+body[data-page="index"] #SITE_CONTAINER,
+body[data-page="index"] #site-root,
+body[data-page="index"] #masterPage,
+body[data-page="index"] #PAGES_CONTAINER,
+body[data-page="index"] #SITE_PAGES,
+body[data-page="index"] #tuckg,
+body[data-page="index"] #comp-lt8qlees,
+body[data-page="index"] #comp-l2isludi,
+body[data-page="index"] #comp-l2isluew {
+  background-color: #332d2b;
+}
+
+@media (min-width: 768px) {
+  body[data-page="index"] #comp-lt8qlees,
+  body[data-page="index"] #comp-l2isludi,
+  body[data-page="index"] #comp-l2isluew,
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"] {
+    min-height: 100vh !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    left: 0 !important;
+  }
+
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"] > [id="comp-mgttpfy6"],
+  body[data-page="index"] #comp-mgttpfy6 {
+    margin-top: clamp(20px, 4vh, 77px) !important;
+  }
+
+  /* Full-bleed beach gratitude footer on Home & Schedule */
+  #SITE_FOOTER,
+  [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"] > [id="comp-mgtwyxyx"],
+  #comp-mgtwyxyx {
+    width: 100% !important;
+    min-width: 100% !important;
+    left: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"] > [id="comp-mgtwyxyx"],
+  #comp-mgtwyxyx {
+    height: clamp(280px, 23.76vw, 460px) !important;
+    --width: 100% !important;
+    --height: clamp(280px, 23.76vw, 460px) !important;
+  }
+
+  #comp-mgtwyxyx img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+}
+
+/* Mobile UI elements are hidden on desktop */
+.mobile-top-bar,
+.mobile-menu-overlay {
+  display: none;
+}
+
+/* Inline bold + antique gold highlight for groom & bride names on Details page */
+.couple-inline-highlight {
+  font-weight: 700 !important;
+  color: #8c651c !important;
+}
+
+/* Scroll-triggered reveal animations (IntersectionObserver in responsive.js) */
+.sr-reveal {
+  opacity: 0 !important;
+  translate: 0 22px;
+  animation: none !important;
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
+    translate 0.86s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms);
+  will-change: opacity, translate;
+}
+
+.sr-reveal.is-visible {
+  opacity: var(--comp-opacity, 1) !important;
+  translate: 0 0;
+}
+
+.sr-reveal.is-done {
+  will-change: auto;
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-reveal {
+    opacity: var(--comp-opacity, 1) !important;
+    translate: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE / ANDROID RESPONSIVE LAYOUT (<= 767px)
+   Exact match to Wix's 320px mobile CSS scaled proportionally to 100vw
+   ========================================================================== */
+@media (max-width: 767px) {
+  :root {
+    --u: calc(100vw / 320);
+  }
+
+  body:not(.responsive) #site-root {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  #SITE_CONTAINER,
+  #site-root,
+  #masterPage,
+  #PAGES_CONTAINER,
+  #SITE_PAGES,
+  #SITE_PAGES_TRANSITION_GROUP,
+  .i0StQr,
+  .Le88gL {
+    width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  /* Hide desktop headers on mobile */
+  #SITE_HEADER,
+  #SITE_HEADER_WRAPPER,
+  #SITE_HEADER-placeholder,
+  #comp-mh9u1zyu,
+  #comp-mh9wn4qd,
+  #comp-mh9w1mal,
+  #comp-mgvoypdr {
+    display: none !important;
+  }
+
+  /* Sticky White Mobile Top Bar (matches live #SITE_HEADER 320x63) */
+  body:not([data-page="index"]) .mobile-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    width: 100%;
+    height: calc(63 * var(--u));
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(2 * var(--u)) calc(15 * var(--u)) calc(1 * var(--u)) calc(14 * var(--u));
+    box-sizing: border-box;
+  }
+
+  .mobile-top-bar__logo {
+    display: block;
+    width: calc(60 * var(--u));
+    height: calc(60 * var(--u));
+    flex-shrink: 0;
+  }
+
+  .mobile-top-bar__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mobile-top-bar__toggle {
+    width: calc(35 * var(--u));
+    height: calc(36 * var(--u));
+    background: #ffffff;
+    border: 1px solid rgb(51, 45, 43);
+    border-radius: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.11);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(5 * var(--u));
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mobile-top-bar__bar {
+    width: calc(19 * var(--u));
+    height: calc(2 * var(--u));
+    background: rgb(51, 45, 43);
+    display: block;
+  }
+
+  /* Opened Mobile Menu Modal */
+  .mobile-menu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.55);
+    align-items: center;
+    justify-content: center;
+    padding: calc(20 * var(--u));
+    box-sizing: border-box;
+  }
+
+  .mobile-menu-overlay.is-open {
+    display: flex;
+  }
+
+  .mobile-menu-card {
+    width: calc(280 * var(--u));
+    height: calc(428 * var(--u));
+    max-height: 92vh;
+    background: #ffffff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(20 * var(--u));
+    padding: calc(46 * var(--u)) calc(10 * var(--u)) calc(28 * var(--u));
+    box-sizing: border-box;
+    overflow-y: auto;
+  }
+
+  .mobile-menu-close {
+    position: absolute;
+    top: calc(12 * var(--u));
+    right: calc(14 * var(--u));
+    width: calc(30 * var(--u));
+    height: calc(33 * var(--u));
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000000;
+  }
+
+  .mobile-menu-close svg {
+    width: calc(24 * var(--u));
+    height: calc(24 * var(--u));
+  }
+
+  .mobile-menu-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(18 * var(--u));
+    width: 100%;
+  }
+
+  .mobile-menu-links a {
+    font-family: wfont_5ba18d_ced5802bdd1a4657a1c0e2161bb189f0, wf_ced5802bdd1a4657a1c0e2161, orig_calmius_sans_high, serif;
+    font-size: calc(20 * var(--u));
+    line-height: calc(22 * var(--u));
+    color: rgb(51, 45, 43);
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: calc(3 * var(--u));
+    letter-spacing: normal;
+  }
+
+  /* Ensure images inside .wixui-image fill their container */
+  .wixui-image .apPOZK,
+  .wixui-image img,
+  wow-image img {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Common Mobile Beach Gratitude Footer (matches live #comp-mh9wt7rr 454x106 @ left:-67) */
+  #SITE_FOOTER {
+    overflow: hidden !important;
+    width: 100% !important;
+    left: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"] {
+    margin-top: 0 !important;
+    overflow: hidden !important;
+  }
+
+  [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"] > [id="comp-mgtwyxyx"],
+  #comp-mgtwyxyx {
+    width: calc(454 * var(--u)) !important;
+    height: calc(106 * var(--u)) !important;
+    --width: calc(454 * var(--u)) !important;
+    --height: calc(106 * var(--u)) !important;
+    left: calc(-67 * var(--u)) !important;
+    margin: 0 0 calc(2 * var(--u)) 0 !important;
+  }
+
+  #comp-mgtwyxyx img {
+    object-fit: cover !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     1. LANDING PAGE (index.html) — exact live Wix mobile dimensions & offsets
+     ------------------------------------------------------------------------ */
+  body[data-page="index"] [data-mesh-id="ContainertuckginlineContent-gridContainer"] > [id="comp-lt8qlees"],
+  body[data-page="index"] [data-mesh-id="comp-lt8qleesinlineContent-gridContainer"] > [id="comp-l2isludi"],
+  body[data-page="index"] #comp-l2isluew,
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"] {
+    width: 100% !important;
+    min-height: 100vh !important;
+    grid-template-rows: repeat(2, min-content) 1fr !important;
+    grid-template-columns: 100% !important;
+    overflow: hidden !important;
+  }
+
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"] > [id="comp-mgttpfy6"],
+  body[data-page="index"] #comp-mgttpfy6 {
+    width: calc(409 * var(--u)) !important;
+    height: calc(102 * var(--u)) !important;
+    --width: calc(409 * var(--u)) !important;
+    --height: calc(102 * var(--u)) !important;
+    left: calc(-44 * var(--u)) !important;
+    margin: calc(68 * var(--u)) 0 calc(-6 * var(--u)) 0 !important;
+  }
+
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"] > [id="comp-mgtt68x2"],
+  body[data-page="index"] #comp-mgtt68x2 {
+    width: calc(384 * var(--u)) !important;
+    height: calc(215 * var(--u)) !important;
+    --width: calc(384 * var(--u)) !important;
+    --height: calc(215 * var(--u)) !important;
+    left: calc(-31 * var(--u)) !important;
+    margin: 0 0 calc(-16 * var(--u)) 0 !important;
+  }
+
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"] > [id="comp-mgttva94"],
+  body[data-page="index"] #comp-mgttva94 {
+    width: calc(281 * var(--u)) !important;
+    height: calc(60 * var(--u)) !important;
+    --width: calc(281 * var(--u)) !important;
+    --height: calc(60 * var(--u)) !important;
+    left: calc(17 * var(--u)) !important;
+    margin: 0 0 calc(10 * var(--u)) 0 !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. HOME PAGE (home-1.html) — exact live Wix mobile grid, overlaps & z-index
+     ------------------------------------------------------------------------ */
+  body[data-page="home-1"] [data-mesh-id="Containeru1e76inlineContent-gridContainer"] > [id="comp-mgtyd42f"],
+  body[data-page="home-1"] #comp-mgtyd42f {
+    width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] {
+    margin-top: 0 !important;
+    width: 100% !important;
+    grid-template-rows: repeat(11, min-content) 1fr !important;
+    grid-template-columns: 100% !important;
+    overflow: hidden !important;
+  }
+
+  /* 1. Open Envelope w/ photo & gold seal */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtyhj99"],
+  body[data-page="home-1"] #comp-mgtyhj99 {
+    width: calc(280 * var(--u)) !important;
+    height: calc(294 * var(--u)) !important;
+    --width: calc(280 * var(--u)) !important;
+    --height: calc(294 * var(--u)) !important;
+    left: calc(20 * var(--u)) !important;
+    margin: 0 0 calc(-86 * var(--u)) 0 !important;
+    grid-area: 1 / 1 / 2 / 2 !important;
+    z-index: 2 !important;
+  }
+
+  /* 2. Couple photo card "PLEASE JOIN US" */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtyqczw"],
+  body[data-page="home-1"] #comp-mgtyqczw {
+    width: calc(181 * var(--u)) !important;
+    height: calc(233 * var(--u)) !important;
+    --width: calc(181 * var(--u)) !important;
+    --height: calc(233 * var(--u)) !important;
+    left: calc(136 * var(--u)) !important;
+    margin: calc(47 * var(--u)) 0 calc(-38 * var(--u)) 0 !important;
+    grid-area: 2 / 1 / 4 / 2 !important;
+    z-index: 3 !important;
+  }
+
+  /* 3. "May 16th 2026 / 4PM AT HILL'S RESORT" card */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtzh08p"],
+  body[data-page="home-1"] #comp-mgtzh08p {
+    width: calc(202 * var(--u)) !important;
+    height: calc(265 * var(--u)) !important;
+    --width: calc(202 * var(--u)) !important;
+    --height: calc(265 * var(--u)) !important;
+    left: calc(1 * var(--u)) !important;
+    margin: 0 0 calc(-86 * var(--u)) 0 !important;
+    grid-area: 3 / 1 / 6 / 2 !important;
+    z-index: 4 !important;
+  }
+
+  /* 4. Left-upper floral bouquet */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgu01y2i"],
+  body[data-page="home-1"] #comp-mgu01y2i {
+    width: calc(117 * var(--u)) !important;
+    height: calc(190 * var(--u)) !important;
+    --width: calc(117 * var(--u)) !important;
+    --height: calc(190 * var(--u)) !important;
+    left: calc(-1 * var(--u)) !important;
+    margin: 0 0 calc(-42 * var(--u)) 0 !important;
+    grid-area: 2 / 1 / 3 / 2 !important;
+    z-index: 5 !important;
+  }
+
+  /* 5. "Kindly RSVP HERE" card */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtzomeb"],
+  body[data-page="home-1"] #comp-mgtzomeb {
+    width: calc(190 * var(--u)) !important;
+    height: calc(144 * var(--u)) !important;
+    --width: calc(190 * var(--u)) !important;
+    --height: calc(144 * var(--u)) !important;
+    left: calc(20 * var(--u)) !important;
+    margin: 0 0 calc(-57 * var(--u)) 0 !important;
+    grid-area: 7 / 1 / 8 / 2 !important;
+    z-index: 6 !important;
+  }
+
+  /* 6. "CLICK HERE FOR Details" circle */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtzlj5s"],
+  body[data-page="home-1"] #comp-mgtzlj5s {
+    width: calc(161 * var(--u)) !important;
+    height: calc(165 * var(--u)) !important;
+    --width: calc(161 * var(--u)) !important;
+    --height: calc(165 * var(--u)) !important;
+    left: calc(153 * var(--u)) !important;
+    margin: 0 0 calc(-54 * var(--u)) 0 !important;
+    grid-area: 6 / 1 / 7 / 2 !important;
+    z-index: 7 !important;
+  }
+
+  /* 7. "WEDDING PARTY" tilted sticky note */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtzudly-rotated-wrapper"] {
+    height: calc(139 * var(--u)) !important;
+    width: 0 !important;
+    margin: calc(73 * var(--u)) 0 calc(-27 * var(--u)) 0 !important;
+    grid-area: 8 / 1 / 11 / 2 !important;
+    z-index: 8 !important;
+  }
+
+  body[data-page="home-1"] [data-mesh-id="comp-mgtzudly-rotated-wrapper"] > [id="comp-mgtzudly"],
+  body[data-page="home-1"] #comp-mgtzudly {
+    width: calc(135 * var(--u)) !important;
+    height: calc(129 * var(--u)) !important;
+    --width: calc(135 * var(--u)) !important;
+    --height: calc(129 * var(--u)) !important;
+    left: calc(24 * var(--u)) !important;
+    top: calc(5 * var(--u)) !important;
+    transform: rotate(355.94386568907487deg) !important;
+  }
+
+  /* 8. Right-mid floral */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgu02vjz"],
+  body[data-page="home-1"] #comp-mgu02vjz {
+    width: calc(124 * var(--u)) !important;
+    height: calc(115 * var(--u)) !important;
+    --width: calc(124 * var(--u)) !important;
+    --height: calc(115 * var(--u)) !important;
+    left: calc(194 * var(--u)) !important;
+    margin: 0 0 calc(-30 * var(--u)) 0 !important;
+    grid-area: 4 / 1 / 5 / 2 !important;
+    z-index: 9 !important;
+  }
+
+  /* 9. Left-mid floral */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgu050mr"],
+  body[data-page="home-1"] #comp-mgu050mr {
+    width: calc(98 * var(--u)) !important;
+    height: calc(106 * var(--u)) !important;
+    --width: calc(98 * var(--u)) !important;
+    --height: calc(106 * var(--u)) !important;
+    left: calc(1 * var(--u)) !important;
+    margin: calc(30 * var(--u)) 0 calc(-25 * var(--u)) 0 !important;
+    grid-area: 6 / 1 / 7 / 2 !important;
+    z-index: 10 !important;
+  }
+
+  /* 10. "View the SCHEDULE" arch */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mhr84a05"],
+  body[data-page="home-1"] #comp-mhr84a05 {
+    width: calc(144 * var(--u)) !important;
+    height: calc(179 * var(--u)) !important;
+    --width: calc(144 * var(--u)) !important;
+    --height: calc(179 * var(--u)) !important;
+    left: calc(158 * var(--u)) !important;
+    margin: 0 0 calc(-56 * var(--u)) 0 !important;
+    grid-area: 8 / 1 / 9 / 2 !important;
+    z-index: 11 !important;
+  }
+
+  /* 11. Lower-right tilted floral (matches wrapper 116px height, margin 0 0 -54px, top 12px) */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgu06nhp"],
+  body[data-page="home-1"] #comp-mgu06nhp {
+    width: calc(106 * var(--u)) !important;
+    height: calc(92 * var(--u)) !important;
+    --width: calc(106 * var(--u)) !important;
+    --height: calc(92 * var(--u)) !important;
+    left: calc(212 * var(--u)) !important;
+    margin: calc(12 * var(--u)) 0 calc(-42 * var(--u)) 0 !important;
+    transform: rotate(345.60741518777127deg) !important;
+    grid-area: 9 / 1 / 10 / 2 !important;
+    z-index: 12 !important;
+  }
+
+  /* 12. "TRAVEL & STAY at the lake" plaque */
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtzwmwz"],
+  body[data-page="home-1"] #comp-mgtzwmwz {
+    width: calc(241 * var(--u)) !important;
+    height: calc(144 * var(--u)) !important;
+    --width: calc(241 * var(--u)) !important;
+    --height: calc(144 * var(--u)) !important;
+    left: calc(39 * var(--u)) !important;
+    margin: 0 0 calc(6 * var(--u)) 0 !important;
+    grid-area: 11 / 1 / 12 / 2 !important;
+    z-index: 1 !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. DETAILS PAGE (details.html)
+     ------------------------------------------------------------------------ */
+  body[data-page="details"] [data-mesh-id="ContainerpxrsfinlineContent-gridContainer"] > [id="comp-mh9tlage"],
+  body[data-page="details"] #comp-mh9tlage {
+    width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    margin: 0 0 calc(40 * var(--u)) 0 !important;
+  }
+
+  body[data-page="details"] [data-mesh-id="comp-mh9tlageinlineContent-gridContainer"] {
+    min-height: calc(144 * var(--u)) !important;
+    height: calc(144 * var(--u)) !important;
+    overflow: hidden !important;
+    display: grid !important;
+    grid-template-rows: 1fr !important;
+    grid-template-columns: 100% !important;
+  }
+
+  body[data-page="details"] [data-mesh-id="comp-mh9tlageinlineContent-gridContainer"] > [id="comp-mgu2kf01"],
+  body[data-page="details"] #comp-mgu2kf01 {
+    width: calc(376 * var(--u)) !important;
+    height: calc(142 * var(--u)) !important;
+    --width: calc(376 * var(--u)) !important;
+    --height: calc(142 * var(--u)) !important;
+    left: calc(-34 * var(--u)) !important;
+    margin: calc(13 * var(--u)) 0 calc(29 * var(--u)) 0 !important;
+    grid-area: 1 / 1 / 2 / 2 !important;
+  }
+
+  body[data-page="details"] [data-mesh-id="ContainerpxrsfinlineContent-gridContainer"] > [id="comp-mgu0pxjr"],
+  body[data-page="details"] #comp-mgu0pxjr {
+    width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+  }
+
+  body[data-page="details"] [data-mesh-id="comp-mgu0pxjrinlineContent-gridContainer"] > [id="comp-mh9u9ws5"],
+  body[data-page="details"] #comp-mh9u9ws5,
+  body[data-page="details"] [data-mesh-id="comp-mh9u9ws5inlineContent"] {
+    width: 100% !important;
+    left: 0 !important;
+    margin: 0 !important;
+  }
+
+  body[data-page="details"] [data-mesh-id="comp-mh9u9ws5inlineContent-gridContainer"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 0 calc(18 * var(--u)) calc(37 * var(--u)) !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-page="details"] #comp-mgu0vmmw,
+  body[data-page="details"] #comp-mgu229vq,
+  body[data-page="details"] #comp-mgu25cvv,
+  body[data-page="details"] #comp-mgu2q7zi {
+    width: calc(277 * var(--u)) !important;
+    --min-height: 0 !important;
+    min-height: 0 !important;
+    left: 0 !important;
+    margin: 0 auto calc(6 * var(--u)) !important;
+  }
+
+  body[data-page="details"] #comp-mgu0vmmw *,
+  body[data-page="details"] #comp-mgu229vq *,
+  body[data-page="details"] #comp-mgu25cvv *,
+  body[data-page="details"] #comp-mgu2q7zi * {
+    font-size: calc(25 * var(--u)) !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  body[data-page="details"] #comp-mgu1yj5i,
+  body[data-page="details"] #comp-mgu229vt,
+  body[data-page="details"] #comp-mgu25cvx,
+  body[data-page="details"] #comp-mgu2q7zk {
+    width: calc(283 * var(--u)) !important;
+    --min-height: 0 !important;
+    min-height: 0 !important;
+    left: 0 !important;
+    margin: 0 auto calc(56 * var(--u)) !important;
+  }
+
+  body[data-page="details"] #comp-mgu1yj5i {
+    margin-bottom: calc(20 * var(--u)) !important;
+  }
+
+  body[data-page="details"] #comp-mgu2q7zk {
+    margin-bottom: 0 !important;
+  }
+
+  body[data-page="details"] #comp-mgu1yj5i *,
+  body[data-page="details"] #comp-mgu229vt *,
+  body[data-page="details"] #comp-mgu25cvx *,
+  body[data-page="details"] #comp-mgu2q7zk * {
+    font-size: calc(15 * var(--u)) !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+  }
+
+  body[data-page="details"] [data-mesh-id="comp-mh9u9ws5inlineContent-gridContainer"] > [id="comp-mh113elz"],
+  body[data-page="details"] #comp-mh113elz {
+    width: calc(96 * var(--u)) !important;
+    height: calc(31 * var(--u)) !important;
+    left: 0 !important;
+    margin: 0 auto calc(58 * var(--u)) !important;
+  }
+
+  body[data-page="details"] #comp-mh113elz .StylableButton2545352419__label {
+    font-size: calc(14 * var(--u)) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     4. TRAVEL & STAY PAGE (travel-stay.html)
+     ------------------------------------------------------------------------ */
+  body[data-page="travel-stay"] [data-mesh-id="Containernda2xinlineContent-gridContainer"] > [id="comp-mh9wnwbh"],
+  body[data-page="travel-stay"] #comp-mh9wnwbh {
+    width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    margin: 0 0 calc(23 * var(--u)) 0 !important;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mh9wnwbhinlineContent-gridContainer"] {
+    min-height: calc(190 * var(--u)) !important;
+    height: calc(190 * var(--u)) !important;
+    overflow: hidden !important;
+    display: grid !important;
+    grid-template-rows: 1fr !important;
+    grid-template-columns: 100% !important;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mh9wnwbhinlineContent-gridContainer"] > [id="comp-mgu5rwsy"],
+  body[data-page="travel-stay"] #comp-mgu5rwsy {
+    width: calc(386 * var(--u)) !important;
+    height: calc(97 * var(--u)) !important;
+    --width: calc(386 * var(--u)) !important;
+    --height: calc(97 * var(--u)) !important;
+    left: calc(-32 * var(--u)) !important;
+    margin: calc(46 * var(--u)) 0 calc(47 * var(--u)) 0 !important;
+    grid-area: 1 / 1 / 2 / 2 !important;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="Containernda2xinlineContent-gridContainer"] > [id="comp-mgu5pwnz"],
+  body[data-page="travel-stay"] #comp-mgu5pwnz {
+    width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"] {
+    min-height: 0 !important;
+    padding: 0 0 calc(36 * var(--u)) !important;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"] > [id="comp-mgvek587"],
+  body[data-page="travel-stay"] #comp-mgvek587 {
+    width: calc(174 * var(--u)) !important;
+    height: calc(57 * var(--u)) !important;
+    --width: calc(174 * var(--u)) !important;
+    --height: calc(57 * var(--u)) !important;
+    left: calc(73 * var(--u)) !important;
+    margin: 0 !important;
+    justify-self: start !important;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"] > [id="comp-mgu5pwo28"],
+  body[data-page="travel-stay"] #comp-mgu5pwo28 {
+    width: calc(280 * var(--u)) !important;
+    left: calc(19 * var(--u)) !important;
+    margin: 0 0 calc(10 * var(--u)) 0 !important;
+    justify-self: start !important;
+  }
+
+  body[data-page="travel-stay"] #comp-mgu5pwo28 p,
+  body[data-page="travel-stay"] #comp-mgu5pwo28 span,
+  body[data-page="travel-stay"] #comp-mgu5pwo28 a {
+    font-size: calc(18 * var(--u)) !important;
+    line-height: 1.6em !important;
+    text-align: center !important;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"] > [id="comp-mgvep49q"],
+  body[data-page="travel-stay"] #comp-mgvep49q {
+    width: calc(110 * var(--u)) !important;
+    height: calc(48 * var(--u)) !important;
+    --width: calc(110 * var(--u)) !important;
+    --height: calc(48 * var(--u)) !important;
+    left: calc(106 * var(--u)) !important;
+    margin: calc(148 * var(--u)) 0 calc(10 * var(--u)) 0 !important;
+    justify-self: start !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. WEDDING PARTY PAGE (wedding-party.html)
+     ------------------------------------------------------------------------ */
+  body[data-page="wedding-party"] [data-mesh-id="Containeruhi7oinlineContent-gridContainer"] > [id="comp-mh9w4xud"],
+  body[data-page="wedding-party"] #comp-mh9w4xud {
+    width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    margin: 0 0 calc(36 * var(--u)) 0 !important;
+  }
+
+  body[data-page="wedding-party"] [data-mesh-id="comp-mh9w4xudinlineContent-gridContainer"] {
+    min-height: calc(190 * var(--u)) !important;
+    height: calc(190 * var(--u)) !important;
+    overflow: hidden !important;
+    display: grid !important;
+    grid-template-rows: 1fr !important;
+    grid-template-columns: 100% !important;
+  }
+
+  body[data-page="wedding-party"] [data-mesh-id="comp-mh9w4xudinlineContent-gridContainer"] > [id="comp-mgu424z9"],
+  body[data-page="wedding-party"] #comp-mgu424z9 {
+    width: calc(402 * var(--u)) !important;
+    height: calc(136 * var(--u)) !important;
+    --width: calc(402 * var(--u)) !important;
+    --height: calc(136 * var(--u)) !important;
+    left: calc(-46 * var(--u)) !important;
+    margin: calc(35 * var(--u)) 0 calc(19 * var(--u)) 0 !important;
+    grid-area: 1 / 1 / 2 / 2 !important;
+  }
+
+  body[data-page="wedding-party"] [data-mesh-id="Containeruhi7oinlineContent-gridContainer"] > [id="comp-mgu3zvro"],
+  body[data-page="wedding-party"] #comp-mgu3zvro {
+    width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+  }
+
+  body[data-page="wedding-party"] [data-mesh-id="comp-mgu3zvroinlineContent-gridContainer"] {
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 0 0 calc(54 * var(--u)) !important;
+  }
+
+  body[data-page="wedding-party"] #comp-mgu44n6r,
+  body[data-page="wedding-party"] #comp-mgu47a2i,
+  body[data-page="wedding-party"] #comp-mgu481q5,
+  body[data-page="wedding-party"] #comp-mgu48m30,
+  body[data-page="wedding-party"] #comp-mgu492r0,
+  body[data-page="wedding-party"] #comp-mgu49lzz,
+  body[data-page="wedding-party"] #comp-mgu4adho,
+  body[data-page="wedding-party"] #comp-mgu4b3zu,
+  body[data-page="wedding-party"] #comp-mgu4bfdx,
+  body[data-page="wedding-party"] #comp-mhdz99gs {
+    width: calc(280 * var(--u)) !important;
+    --min-height: 0 !important;
+    min-height: 0 !important;
+    left: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  body[data-page="wedding-party"] #comp-mgu44n6r *,
+  body[data-page="wedding-party"] #comp-mgu47a2i *,
+  body[data-page="wedding-party"] #comp-mgu481q5 *,
+  body[data-page="wedding-party"] #comp-mgu48m30 *,
+  body[data-page="wedding-party"] #comp-mgu492r0 *,
+  body[data-page="wedding-party"] #comp-mgu49lzz *,
+  body[data-page="wedding-party"] #comp-mgu4adho *,
+  body[data-page="wedding-party"] #comp-mgu4b3zu *,
+  body[data-page="wedding-party"] #comp-mgu4bfdx *,
+  body[data-page="wedding-party"] #comp-mhdz99gs * {
+    font-size: calc(24 * var(--u)) !important;
+    line-height: calc(26.4 * var(--u)) !important;
+    text-align: center !important;
+  }
+
+  body[data-page="wedding-party"] #comp-mgu45lmg,
+  body[data-page="wedding-party"] #comp-mgu47a2k,
+  body[data-page="wedding-party"] #comp-mgu481q8,
+  body[data-page="wedding-party"] #comp-mgu48m34,
+  body[data-page="wedding-party"] #comp-mgu492r4,
+  body[data-page="wedding-party"] #comp-mgu49m03,
+  body[data-page="wedding-party"] #comp-mgu4adhs,
+  body[data-page="wedding-party"] #comp-mgu4b3zx,
+  body[data-page="wedding-party"] #comp-mgu4bfe1,
+  body[data-page="wedding-party"] #comp-mhdz99h0 {
+    width: calc(280 * var(--u)) !important;
+    --min-height: 0 !important;
+    min-height: 0 !important;
+    left: 0 !important;
+    margin: 0 auto calc(20 * var(--u)) !important;
+  }
+
+  body[data-page="wedding-party"] #comp-mgu45lmg *,
+  body[data-page="wedding-party"] #comp-mgu47a2k *,
+  body[data-page="wedding-party"] #comp-mgu481q8 *,
+  body[data-page="wedding-party"] #comp-mgu48m34 *,
+  body[data-page="wedding-party"] #comp-mgu492r4 *,
+  body[data-page="wedding-party"] #comp-mgu49m03 *,
+  body[data-page="wedding-party"] #comp-mgu4adhs *,
+  body[data-page="wedding-party"] #comp-mgu4b3zx *,
+  body[data-page="wedding-party"] #comp-mgu4bfe1 *,
+  body[data-page="wedding-party"] #comp-mhdz99h0 * {
+    font-size: calc(17 * var(--u)) !important;
+    line-height: calc(18.7 * var(--u)) !important;
+    text-align: center !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     6. RSVP PAGE (rsvp.html)
+     ------------------------------------------------------------------------ */
+  body[data-page="rsvp"] [data-mesh-id="ContainernwfnzinlineContent-gridContainer"] > [id="comp-mh0tfk8d"],
+  body[data-page="rsvp"] #comp-mh0tfk8d,
+  body[data-page="rsvp"] [data-mesh-id="ContainernwfnzinlineContent-gridContainer"] > [id="comp-mgvm6ge2"],
+  body[data-page="rsvp"] #comp-mgvm6ge2 {
+    width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+  }
+
+  body[data-page="rsvp"] [data-mesh-id="comp-mh0tfk8dinlineContent-gridContainer"] {
+    min-height: calc(106 * var(--u)) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: calc(20 * var(--u)) !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-page="rsvp"] #comp-mh0tgw5y {
+    width: calc(280 * var(--u)) !important;
+    left: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  body[data-page="rsvp"] #comp-mh0tgw5y * {
+    font-size: calc(30 * var(--u)) !important;
+    line-height: calc(33 * var(--u)) !important;
+    text-align: center !important;
+  }
+
+  body[data-page="rsvp"] [data-mesh-id="comp-mgvm6ge2inlineContent-gridContainer"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: calc(24 * var(--u)) calc(20 * var(--u)) calc(48 * var(--u)) !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-page="rsvp"] [data-mesh-id="comp-mgvm6ge2inlineContent-gridContainer"] > [id="comp-mgvn7jvc"],
+  body[data-page="rsvp"] #comp-mgvn7jvc {
+    width: 100% !important;
+    height: auto !important;
+    left: 0 !important;
+    margin: 0 auto calc(18 * var(--u)) !important;
+  }
+
+  body[data-page="rsvp"] [data-mesh-id="comp-mgvm6ge2inlineContent-gridContainer"] > [id="comp-mgvp37pb"],
+  body[data-page="rsvp"] #comp-mgvp37pb {
+    width: calc(180 * var(--u)) !important;
+    left: 0 !important;
+    margin: 0 auto calc(20 * var(--u)) !important;
+  }
+
+  body[data-page="rsvp"] #comp-mgvp37pb * {
+    font-size: calc(11 * var(--u)) !important;
+    text-align: center !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. SCHEDULE PAGE (schedule-1.html)
+     ------------------------------------------------------------------------ */
+  body[data-page="schedule-1"] [data-mesh-id="ContainerdbukzinlineContent-gridContainer"] > [id="comp-mh0zjtts"],
+  body[data-page="schedule-1"] #comp-mh0zjtts {
+    width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+  }
+
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-wedge-6"],
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-wedge-14"] {
+    display: none !important;
+  }
+
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] {
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: calc(30 * var(--u)) 0 calc(69 * var(--u)) !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id^="comp-"] {
+    width: calc(280 * var(--u)) !important;
+    left: calc(20 * var(--u)) !important;
+    margin: 0 !important;
+  }
+
+  body[data-page="schedule-1"] #comp-mh0zzrma *,
+  body[data-page="schedule-1"] #comp-mh10bj5g *,
+  body[data-page="schedule-1"] #comp-mh10fht7 *,
+  body[data-page="schedule-1"] #comp-mh10nwkk *,
+  body[data-page="schedule-1"] #comp-mh10r1e4 *,
+  body[data-page="schedule-1"] #comp-mh10r1eb * {
+    font-size: calc(18 * var(--u)) !important;
+    line-height: calc(19.8 * var(--u)) !important;
+    text-align: center !important;
+  }
+
+  body[data-page="schedule-1"] #comp-mh0zyucx *,
+  body[data-page="schedule-1"] #comp-mh10fhsy *,
+  body[data-page="schedule-1"] #comp-mh10nwkc * {
+    font-size: calc(25 * var(--u)) !important;
+    line-height: calc(27.5 * var(--u)) !important;
+    text-align: center !important;
+  }
+
+  body[data-page="schedule-1"] #comp-mh104dzc * {
+    font-size: calc(18 * var(--u)) !important;
+    line-height: calc(25.2 * var(--u)) !important;
+    text-align: center !important;
+  }
+
+  /* Saturday timeline items: left: 42px, width: 280px, text-align: start */
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id="comp-mh10fhtk"],
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id="comp-mh10hfdx"],
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id="comp-mh10ix30"],
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id="comp-mh10jxns"],
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id="comp-mh10kmcf"] {
+    left: calc(42 * var(--u)) !important;
+    width: calc(270 * var(--u)) !important;
+    margin-bottom: calc(10 * var(--u)) !important;
+  }
+
+  body[data-page="schedule-1"] #comp-mh10fhtk *,
+  body[data-page="schedule-1"] #comp-mh10hfdx *,
+  body[data-page="schedule-1"] #comp-mh10ix30 *,
+  body[data-page="schedule-1"] #comp-mh10jxns *,
+  body[data-page="schedule-1"] #comp-mh10kmcf * {
+    font-size: calc(18 * var(--u)) !important;
+    line-height: calc(19.8 * var(--u)) !important;
+    text-align: start !important;
+  }
+
+  body[data-page="schedule-1"] #comp-mh10bj5g {
+    margin-bottom: calc(20 * var(--u)) !important;
+  }
+
+  body[data-page="schedule-1"] #comp-mh104dzc {
+    margin-bottom: calc(53 * var(--u)) !important;
+  }
+
+  body[data-page="schedule-1"] #comp-mh10ix30 {
+    margin-bottom: 0 !important;
+  }
+
+  body[data-page="schedule-1"] #comp-mh10fhsy {
+    margin-bottom: calc(23 * var(--u)) !important;
+  }
+
+  body[data-page="schedule-1"] #comp-mh10r1e4 {
+    margin-bottom: calc(20 * var(--u)) !important;
+  }
+}

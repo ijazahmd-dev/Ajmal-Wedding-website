@@ -1,0 +1,32 @@
+HTTrack3.50-5 launched on Thu, 17 Dec 2026 21:59:00 at http://https://www.thebogatyrevs.com/ +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar
+(webhttrack -q -%i -w http://https://www.thebogatyrevs.com/ -O "/home/ijaz/websites/Ajmal wedding" -%P -N0 -s2 -p3 -D -a -K0 -c4 -%k -A100000 -F "Mozilla/5.0 (compatible; HTTrack/3.x; +https://www.httrack.com/)" -%F "<!-- Mirrored from {url} by HTTrack Website Copier/3.x [XR&CO], {date} -->" +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar -u1 -%s -%u -f2 -%I0 -%f )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+21:59:33	Error: 	"Not Found" (404) at link https://www.thebogatyrevs.com/sitemap.xml (from https://www.thebogatyrevs.com/)
+21:59:33	Error: 	"Not Found" (404) at link https://www.thebogatyrevs.com/feed.xml (from https://www.thebogatyrevs.com/)
+22:00:12	Info: 	Retry after error -5 (error:00000005:lib(0)::reason(5)) at link https://static.wixstatic.com/media/98b592_1aa42a2f96f5445da02a155e4c09ad53~mv2.png/v1/fill/w_1880,h_1056,al_c,q_95,usm_0.66_1.00_0.01,enc_avif,quality_auto/1234.png (from https://www.thebogatyrevs.com/)
+22:00:12	Error: 	"Not Found" (404) at link https://www.thebogatyrevs.com/file.mp4 (from https://www.thebogatyrevs.com/)
+22:00:12	Warning: 	Moved Permanently for https://www.thebogatyrevs.com/api/
+22:00:12	Warning: 	File has moved from https://www.thebogatyrevs.com/api/ to https://www.thebogatyrevs.com/api
+22:00:13	Warning: 	Moved Permanently for https://www.thebogatyrevs.com/envelope/
+22:00:13	Warning: 	File has moved from https://www.thebogatyrevs.com/envelope/ to https://www.thebogatyrevs.com/envelope
+22:00:14	Error: 	"Not Found" (404) at link https://www.thebogatyrevs.com/D.C (from https://static.parastorage.com/unpkg/@formatjs/intl-segmenter@11.7.10/polyfill.iife.js)
+22:00:14	Error: 	"Not Found" (404) at link https://www.thebogatyrevs.com/A.M (from https://static.parastorage.com/unpkg/@formatjs/intl-segmenter@11.7.10/polyfill.iife.js)
+22:00:15	Warning: 	Moved Permanently for https://www.thebogatyrevs.com/embed/error-page/
+22:00:15	Warning: 	File has moved from https://www.thebogatyrevs.com/embed/error-page/ to https://www.thebogatyrevs.com/embed/error-page
+22:00:16	Error: 	"Not Found" (404) at link https://www.thebogatyrevs.com/api (from https://www.thebogatyrevs.com/api/)
+22:00:16	Error: 	"Not Found" (404) at link https://www.thebogatyrevs.com/envelope (from https://www.thebogatyrevs.com/envelope/)
+22:00:16	Error: 	"Not Found" (404) at link https://www.thebogatyrevs.com/__wix.memberDetails.mpa (from https://static.parastorage.com/services/wix-thunderbolt/dist/thunderbolt-commons.12e66bdb.bundle.min.js)
+22:00:16	Warning: 	Moved Permanently for https://www.thebogatyrevs.com/Moment Timezone requires Moment.js. See https://momentjs.com/timezone/docs/
+22:00:16	Warning: 	File has moved from https://www.thebogatyrevs.com/Moment Timezone requires Moment.js. See https://momentjs.com/timezone/docs/ to https://www.thebogatyrevs.com/Moment-Timezone-requires-Moment.js.-See-https%3A/momentjs.com/timezone/docs
+22:00:16	Error: 	"Not Found" (404) at link https://www.thebogatyrevs.com/embed/error-page (from https://www.thebogatyrevs.com/embed/error-page/)
+22:00:16	Error: 	"Not Found" (404) at link https://www.thebogatyrevs.com/Moment-Timezone-requires-Moment.js.-See-https%3A/momentjs.com/timezone/docs (from https://www.thebogatyrevs.com/Moment Timezone requires Moment.js. See https://momentjs.com/timezone/docs/)
+
+HTTrack Website Copier/3.50-5 mirror complete in 1 minutes 16 seconds : 121 links scanned, 105 files written (17582772 bytes overall) [12470107 bytes received at 164080 bytes/sec], 6628826 bytes transferred using HTTP compression in 63 files, ratio 20%, 4.4 requests per connection
+(10 errors, 8 warnings, 1 messages)
+(Multipath TCP: 0 HTTP connections negotiated it, 27 fell back to TCP)
+(Some links above the start directory were not mirrored. Pass -B (--can-go-up-and-down) to mirror them.)

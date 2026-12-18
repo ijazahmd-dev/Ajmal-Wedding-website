@@ -1,0 +1,8 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+www.thebogatyrevs.com	TRUE	/	FALSE	1999999999	__cf_bm	cS1V2LZ.FP3s42fhGJk015gGJJQt_AbNNW6V21tL5XA-1797524941.3931918-1.0.1.1-xBLFD1A02CRgsRPrddy51TMbVNx_K9Y3dG.iT7jtGeUVrg8BY5W8l8ko_Gj_fRfnfyiwCc7rx239w6lVnhZWtroAlekPCugSb7ANnfzFb7aq3Axb4.EYs.HLVYM8e5pB
+www.thebogatyrevs.com	TRUE	/	FALSE	1999999999	sec-fetch-unsupported	1
+www.thebogatyrevs.com	TRUE	/	FALSE	1999999999	XSRF-TOKEN	1797525015|BVlN9qD_rPT1
+www.thebogatyrevs.com	TRUE	/	FALSE	1999999999	SameSite	None
+www.thebogatyrevs.com	TRUE	/	FALSE	1999999999	ssr-caching	cache#desc=miss#varnish=miss_miss#dc#desc=cloudflare_ireland-phy
+
