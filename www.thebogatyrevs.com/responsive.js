@@ -240,9 +240,97 @@
     });
   }
 
+  function initNavbarScrollBehavior() {
+    if (document.body.dataset.page === 'index') return;
+
+    var selectors = [
+      '#SITE_HEADER',
+      '.mobile-top-bar',
+      '#comp-mh9u1zyu',
+      '#comp-mh9wn4qd',
+      '#comp-mh9w1mal',
+      '#comp-mgvoypdr',
+    ];
+    var navElements = [];
+    selectors.forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) navElements.push(el);
+    });
+    if (!navElements.length) return;
+
+    var HIDE_THRESHOLD = 16;
+    var SHOW_THRESHOLD = 8;
+    var isHidden = null;
+    var ticking = false;
+
+    function getScrollTop(eventScroll) {
+      if (typeof eventScroll === 'number' && !isNaN(eventScroll)) {
+        return Math.max(0, eventScroll);
+      }
+      return Math.max(
+        0,
+        window.scrollY ||
+          window.pageYOffset ||
+          document.documentElement.scrollTop ||
+          0
+      );
+    }
+
+    function applyState(scrollTop) {
+      var menuOpen = Boolean(document.querySelector('.mobile-menu-overlay.is-open'));
+      var nextHidden;
+
+      if (menuOpen) {
+        nextHidden = false;
+      } else if (isHidden === null) {
+        nextHidden = scrollTop > HIDE_THRESHOLD;
+      } else if (!isHidden && scrollTop > HIDE_THRESHOLD) {
+        nextHidden = true;
+      } else if (isHidden && scrollTop <= SHOW_THRESHOLD) {
+        nextHidden = false;
+      } else {
+        return;
+      }
+
+      if (nextHidden === isHidden) return;
+      isHidden = nextHidden;
+
+      navElements.forEach(function (el) {
+        el.classList.toggle('is-nav-hidden', isHidden);
+      });
+    }
+
+    function scheduleUpdate(eventScroll) {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        applyState(getScrollTop(eventScroll));
+      });
+    }
+
+    // Set initial visibility synchronously so mid-page reloads never flash
+    applyState(getScrollTop());
+
+    if (lenisInstance && typeof lenisInstance.on === 'function') {
+      lenisInstance.on('scroll', function (e) {
+        scheduleUpdate(e && typeof e.scroll === 'number' ? e.scroll : undefined);
+      });
+    }
+
+    window.addEventListener(
+      'scroll',
+      function () {
+        scheduleUpdate();
+      },
+      { passive: true }
+    );
+  }
+
   function onReady() {
     initLenis();
     buildMobileNav();
+    initNavbarScrollBehavior();
     initScrollReveal();
   }
 

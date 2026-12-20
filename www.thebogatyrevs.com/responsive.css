@@ -75,6 +75,7 @@ body[data-page="index"] #comp-l2isluew {
 }
 
 @media (min-width: 768px) {
+
   body[data-page="index"] #comp-lt8qlees,
   body[data-page="index"] #comp-l2isludi,
   body[data-page="index"] #comp-l2isluew,
@@ -85,14 +86,19 @@ body[data-page="index"] #comp-l2isluew {
     left: 0 !important;
   }
 
-  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"] > [id="comp-mgttpfy6"],
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"]>[id="comp-mgttpfy6"],
   body[data-page="index"] #comp-mgttpfy6 {
-    margin-top: clamp(20px, 4vh, 77px) !important;
+    margin-top: clamp(16px, 3.2vh, 52px) !important;
+  }
+
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"]>[id="comp-mgtt68x2"],
+  body[data-page="index"] #comp-mgtt68x2 {
+    margin-bottom: -16px !important;
   }
 
   /* Full-bleed beach gratitude footer on Home & Schedule */
   #SITE_FOOTER,
-  [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"] > [id="comp-mgtwyxyx"],
+  [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"]>[id="comp-mgtwyxyx"],
   #comp-mgtwyxyx {
     width: 100% !important;
     min-width: 100% !important;
@@ -100,7 +106,7 @@ body[data-page="index"] #comp-l2isluew {
     margin-left: 0 !important;
   }
 
-  [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"] > [id="comp-mgtwyxyx"],
+  [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"]>[id="comp-mgtwyxyx"],
   #comp-mgtwyxyx {
     height: clamp(280px, 23.76vw, 460px) !important;
     --width: 100% !important;
@@ -111,6 +117,44 @@ body[data-page="index"] #comp-l2isluew {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
+  }
+
+  /* Smooth hide-on-scroll-down / reveal-at-top desktop navbar */
+  body:not([data-page="index"]) #SITE_HEADER {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 900 !important;
+    background-color: #ffffff;
+  }
+
+  body[data-page="details"] #comp-mh9u1zyu,
+  body[data-page="travel-stay"] #comp-mh9wn4qd,
+  body[data-page="wedding-party"] #comp-mh9w1mal,
+  body[data-page="rsvp"] #comp-mgvoypdr {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 900 !important;
+  }
+
+  body:not([data-page="index"]) #SITE_HEADER,
+  body[data-page="details"] #comp-mh9u1zyu,
+  body[data-page="travel-stay"] #comp-mh9wn4qd,
+  body[data-page="wedding-party"] #comp-mh9w1mal,
+  body[data-page="rsvp"] #comp-mgvoypdr {
+    will-change: transform, opacity;
+    transition:
+      transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body:not([data-page="index"]) #SITE_HEADER.is-nav-hidden,
+  body[data-page="details"] #comp-mh9u1zyu.is-nav-hidden,
+  body[data-page="travel-stay"] #comp-mh9wn4qd.is-nav-hidden,
+  body[data-page="wedding-party"] #comp-mh9w1mal.is-nav-hidden,
+  body[data-page="rsvp"] #comp-mgvoypdr.is-nav-hidden {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
@@ -153,6 +197,15 @@ body[data-page="index"] #comp-l2isluew {
     translate: none !important;
     transition: none !important;
     will-change: auto !important;
+  }
+
+  #SITE_HEADER,
+  .mobile-top-bar,
+  #comp-mh9u1zyu,
+  #comp-mh9wn4qd,
+  #comp-mh9w1mal,
+  #comp-mgvoypdr {
+    transition: none !important;
   }
 }
 
@@ -208,6 +261,16 @@ body[data-page="index"] #comp-l2isluew {
     justify-content: space-between;
     padding: calc(2 * var(--u)) calc(15 * var(--u)) calc(1 * var(--u)) calc(14 * var(--u));
     box-sizing: border-box;
+    will-change: transform, opacity;
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body:not([data-page="index"]) .mobile-top-bar.is-nav-hidden {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+    pointer-events: none;
   }
 
   .mobile-top-bar__logo {
@@ -342,7 +405,7 @@ body[data-page="index"] #comp-l2isluew {
     overflow: hidden !important;
   }
 
-  [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"] > [id="comp-mgtwyxyx"],
+  [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"]>[id="comp-mgtwyxyx"],
   #comp-mgtwyxyx {
     width: calc(454 * var(--u)) !important;
     height: calc(106 * var(--u)) !important;
@@ -359,8 +422,8 @@ body[data-page="index"] #comp-l2isluew {
   /* ------------------------------------------------------------------------
      1. LANDING PAGE (index.html) — exact live Wix mobile dimensions & offsets
      ------------------------------------------------------------------------ */
-  body[data-page="index"] [data-mesh-id="ContainertuckginlineContent-gridContainer"] > [id="comp-lt8qlees"],
-  body[data-page="index"] [data-mesh-id="comp-lt8qleesinlineContent-gridContainer"] > [id="comp-l2isludi"],
+  body[data-page="index"] [data-mesh-id="ContainertuckginlineContent-gridContainer"]>[id="comp-lt8qlees"],
+  body[data-page="index"] [data-mesh-id="comp-lt8qleesinlineContent-gridContainer"]>[id="comp-l2isludi"],
   body[data-page="index"] #comp-l2isluew,
   body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent"] {
     width: 100% !important;
@@ -377,40 +440,40 @@ body[data-page="index"] #comp-l2isluew {
     overflow: hidden !important;
   }
 
-  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"] > [id="comp-mgttpfy6"],
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"]>[id="comp-mgttpfy6"],
   body[data-page="index"] #comp-mgttpfy6 {
-    width: calc(409 * var(--u)) !important;
-    height: calc(102 * var(--u)) !important;
-    --width: calc(409 * var(--u)) !important;
-    --height: calc(102 * var(--u)) !important;
-    left: calc(-44 * var(--u)) !important;
-    margin: calc(68 * var(--u)) 0 calc(-6 * var(--u)) 0 !important;
+    width: calc(390 * var(--u)) !important;
+    height: calc(98 * var(--u)) !important;
+    --width: calc(390 * var(--u)) !important;
+    --height: calc(98 * var(--u)) !important;
+    left: calc(-35 * var(--u)) !important;
+    margin: calc(56 * var(--u)) 0 calc(8 * var(--u)) 0 !important;
   }
 
-  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"] > [id="comp-mgtt68x2"],
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"]>[id="comp-mgtt68x2"],
   body[data-page="index"] #comp-mgtt68x2 {
-    width: calc(384 * var(--u)) !important;
-    height: calc(215 * var(--u)) !important;
-    --width: calc(384 * var(--u)) !important;
-    --height: calc(215 * var(--u)) !important;
-    left: calc(-31 * var(--u)) !important;
-    margin: 0 0 calc(-16 * var(--u)) 0 !important;
+    width: calc(298 * var(--u)) !important;
+    height: calc(168 * var(--u)) !important;
+    --width: calc(298 * var(--u)) !important;
+    --height: calc(168 * var(--u)) !important;
+    left: calc(12 * var(--u)) !important;
+    margin: 0 0 calc(6 * var(--u)) 0 !important;
   }
 
-  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"] > [id="comp-mgttva94"],
+  body[data-page="index"] [data-mesh-id="comp-l2isluewinlineContent-gridContainer"]>[id="comp-mgttva94"],
   body[data-page="index"] #comp-mgttva94 {
-    width: calc(281 * var(--u)) !important;
-    height: calc(60 * var(--u)) !important;
-    --width: calc(281 * var(--u)) !important;
-    --height: calc(60 * var(--u)) !important;
-    left: calc(17 * var(--u)) !important;
-    margin: 0 0 calc(10 * var(--u)) 0 !important;
+    width: calc(242 * var(--u)) !important;
+    height: calc(52 * var(--u)) !important;
+    --width: calc(242 * var(--u)) !important;
+    --height: calc(52 * var(--u)) !important;
+    left: calc(39 * var(--u)) !important;
+    margin: 0 0 calc(20 * var(--u)) 0 !important;
   }
 
   /* ------------------------------------------------------------------------
      2. HOME PAGE (home-1.html) — exact live Wix mobile grid, overlaps & z-index
      ------------------------------------------------------------------------ */
-  body[data-page="home-1"] [data-mesh-id="Containeru1e76inlineContent-gridContainer"] > [id="comp-mgtyd42f"],
+  body[data-page="home-1"] [data-mesh-id="Containeru1e76inlineContent-gridContainer"]>[id="comp-mgtyd42f"],
   body[data-page="home-1"] #comp-mgtyd42f {
     width: 100% !important;
     min-width: 0 !important;
@@ -427,7 +490,7 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* 1. Open Envelope w/ photo & gold seal */
-  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtyhj99"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mgtyhj99"],
   body[data-page="home-1"] #comp-mgtyhj99 {
     width: calc(280 * var(--u)) !important;
     height: calc(294 * var(--u)) !important;
@@ -440,7 +503,7 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* 2. Couple photo card "PLEASE JOIN US" */
-  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtyqczw"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mgtyqczw"],
   body[data-page="home-1"] #comp-mgtyqczw {
     width: calc(181 * var(--u)) !important;
     height: calc(233 * var(--u)) !important;
@@ -453,7 +516,7 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* 3. "May 16th 2026 / 4PM AT HILL'S RESORT" card */
-  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtzh08p"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mgtzh08p"],
   body[data-page="home-1"] #comp-mgtzh08p {
     width: calc(202 * var(--u)) !important;
     height: calc(265 * var(--u)) !important;
@@ -466,7 +529,7 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* 4. Left-upper floral bouquet */
-  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgu01y2i"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mgu01y2i"],
   body[data-page="home-1"] #comp-mgu01y2i {
     width: calc(117 * var(--u)) !important;
     height: calc(190 * var(--u)) !important;
@@ -479,7 +542,7 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* 5. "Kindly RSVP HERE" card */
-  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtzomeb"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mgtzomeb"],
   body[data-page="home-1"] #comp-mgtzomeb {
     width: calc(190 * var(--u)) !important;
     height: calc(144 * var(--u)) !important;
@@ -492,7 +555,7 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* 6. "CLICK HERE FOR Details" circle */
-  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtzlj5s"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mgtzlj5s"],
   body[data-page="home-1"] #comp-mgtzlj5s {
     width: calc(161 * var(--u)) !important;
     height: calc(165 * var(--u)) !important;
@@ -513,7 +576,7 @@ body[data-page="index"] #comp-l2isluew {
     z-index: 8 !important;
   }
 
-  body[data-page="home-1"] [data-mesh-id="comp-mgtzudly-rotated-wrapper"] > [id="comp-mgtzudly"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtzudly-rotated-wrapper"]>[id="comp-mgtzudly"],
   body[data-page="home-1"] #comp-mgtzudly {
     width: calc(135 * var(--u)) !important;
     height: calc(129 * var(--u)) !important;
@@ -525,7 +588,7 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* 8. Right-mid floral */
-  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgu02vjz"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mgu02vjz"],
   body[data-page="home-1"] #comp-mgu02vjz {
     width: calc(124 * var(--u)) !important;
     height: calc(115 * var(--u)) !important;
@@ -538,7 +601,7 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* 9. Left-mid floral */
-  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgu050mr"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mgu050mr"],
   body[data-page="home-1"] #comp-mgu050mr {
     width: calc(98 * var(--u)) !important;
     height: calc(106 * var(--u)) !important;
@@ -551,7 +614,7 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* 10. "View the SCHEDULE" arch */
-  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mhr84a05"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mhr84a05"],
   body[data-page="home-1"] #comp-mhr84a05 {
     width: calc(144 * var(--u)) !important;
     height: calc(179 * var(--u)) !important;
@@ -564,7 +627,7 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* 11. Lower-right tilted floral (matches wrapper 116px height, margin 0 0 -54px, top 12px) */
-  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgu06nhp"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mgu06nhp"],
   body[data-page="home-1"] #comp-mgu06nhp {
     width: calc(106 * var(--u)) !important;
     height: calc(92 * var(--u)) !important;
@@ -578,7 +641,7 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* 12. "TRAVEL & STAY at the lake" plaque */
-  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] > [id="comp-mgtzwmwz"],
+  body[data-page="home-1"] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mgtzwmwz"],
   body[data-page="home-1"] #comp-mgtzwmwz {
     width: calc(241 * var(--u)) !important;
     height: calc(144 * var(--u)) !important;
@@ -593,7 +656,7 @@ body[data-page="index"] #comp-l2isluew {
   /* ------------------------------------------------------------------------
      3. DETAILS PAGE (details.html)
      ------------------------------------------------------------------------ */
-  body[data-page="details"] [data-mesh-id="ContainerpxrsfinlineContent-gridContainer"] > [id="comp-mh9tlage"],
+  body[data-page="details"] [data-mesh-id="ContainerpxrsfinlineContent-gridContainer"]>[id="comp-mh9tlage"],
   body[data-page="details"] #comp-mh9tlage {
     width: 100% !important;
     min-width: 0 !important;
@@ -610,7 +673,7 @@ body[data-page="index"] #comp-l2isluew {
     grid-template-columns: 100% !important;
   }
 
-  body[data-page="details"] [data-mesh-id="comp-mh9tlageinlineContent-gridContainer"] > [id="comp-mgu2kf01"],
+  body[data-page="details"] [data-mesh-id="comp-mh9tlageinlineContent-gridContainer"]>[id="comp-mgu2kf01"],
   body[data-page="details"] #comp-mgu2kf01 {
     width: calc(376 * var(--u)) !important;
     height: calc(142 * var(--u)) !important;
@@ -621,7 +684,7 @@ body[data-page="index"] #comp-l2isluew {
     grid-area: 1 / 1 / 2 / 2 !important;
   }
 
-  body[data-page="details"] [data-mesh-id="ContainerpxrsfinlineContent-gridContainer"] > [id="comp-mgu0pxjr"],
+  body[data-page="details"] [data-mesh-id="ContainerpxrsfinlineContent-gridContainer"]>[id="comp-mgu0pxjr"],
   body[data-page="details"] #comp-mgu0pxjr {
     width: 100% !important;
     min-width: 0 !important;
@@ -629,7 +692,7 @@ body[data-page="index"] #comp-l2isluew {
     margin: 0 !important;
   }
 
-  body[data-page="details"] [data-mesh-id="comp-mgu0pxjrinlineContent-gridContainer"] > [id="comp-mh9u9ws5"],
+  body[data-page="details"] [data-mesh-id="comp-mgu0pxjrinlineContent-gridContainer"]>[id="comp-mh9u9ws5"],
   body[data-page="details"] #comp-mh9u9ws5,
   body[data-page="details"] [data-mesh-id="comp-mh9u9ws5inlineContent"] {
     width: 100% !important;
@@ -693,7 +756,7 @@ body[data-page="index"] #comp-l2isluew {
     text-align: center !important;
   }
 
-  body[data-page="details"] [data-mesh-id="comp-mh9u9ws5inlineContent-gridContainer"] > [id="comp-mh113elz"],
+  body[data-page="details"] [data-mesh-id="comp-mh9u9ws5inlineContent-gridContainer"]>[id="comp-mh113elz"],
   body[data-page="details"] #comp-mh113elz {
     width: calc(96 * var(--u)) !important;
     height: calc(31 * var(--u)) !important;
@@ -708,7 +771,7 @@ body[data-page="index"] #comp-l2isluew {
   /* ------------------------------------------------------------------------
      4. TRAVEL & STAY PAGE (travel-stay.html)
      ------------------------------------------------------------------------ */
-  body[data-page="travel-stay"] [data-mesh-id="Containernda2xinlineContent-gridContainer"] > [id="comp-mh9wnwbh"],
+  body[data-page="travel-stay"] [data-mesh-id="Containernda2xinlineContent-gridContainer"]>[id="comp-mh9wnwbh"],
   body[data-page="travel-stay"] #comp-mh9wnwbh {
     width: 100% !important;
     min-width: 0 !important;
@@ -725,7 +788,7 @@ body[data-page="index"] #comp-l2isluew {
     grid-template-columns: 100% !important;
   }
 
-  body[data-page="travel-stay"] [data-mesh-id="comp-mh9wnwbhinlineContent-gridContainer"] > [id="comp-mgu5rwsy"],
+  body[data-page="travel-stay"] [data-mesh-id="comp-mh9wnwbhinlineContent-gridContainer"]>[id="comp-mgu5rwsy"],
   body[data-page="travel-stay"] #comp-mgu5rwsy {
     width: calc(386 * var(--u)) !important;
     height: calc(97 * var(--u)) !important;
@@ -736,7 +799,7 @@ body[data-page="index"] #comp-l2isluew {
     grid-area: 1 / 1 / 2 / 2 !important;
   }
 
-  body[data-page="travel-stay"] [data-mesh-id="Containernda2xinlineContent-gridContainer"] > [id="comp-mgu5pwnz"],
+  body[data-page="travel-stay"] [data-mesh-id="Containernda2xinlineContent-gridContainer"]>[id="comp-mgu5pwnz"],
   body[data-page="travel-stay"] #comp-mgu5pwnz {
     width: 100% !important;
     min-width: 0 !important;
@@ -749,7 +812,7 @@ body[data-page="index"] #comp-l2isluew {
     padding: 0 0 calc(36 * var(--u)) !important;
   }
 
-  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"] > [id="comp-mgvek587"],
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"]>[id="comp-mgvek587"],
   body[data-page="travel-stay"] #comp-mgvek587 {
     width: calc(174 * var(--u)) !important;
     height: calc(57 * var(--u)) !important;
@@ -760,7 +823,7 @@ body[data-page="index"] #comp-l2isluew {
     justify-self: start !important;
   }
 
-  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"] > [id="comp-mgu5pwo28"],
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"]>[id="comp-mgu5pwo28"],
   body[data-page="travel-stay"] #comp-mgu5pwo28 {
     width: calc(280 * var(--u)) !important;
     left: calc(19 * var(--u)) !important;
@@ -776,7 +839,7 @@ body[data-page="index"] #comp-l2isluew {
     text-align: center !important;
   }
 
-  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"] > [id="comp-mgvep49q"],
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"]>[id="comp-mgvep49q"],
   body[data-page="travel-stay"] #comp-mgvep49q {
     width: calc(110 * var(--u)) !important;
     height: calc(48 * var(--u)) !important;
@@ -790,7 +853,7 @@ body[data-page="index"] #comp-l2isluew {
   /* ------------------------------------------------------------------------
      5. WEDDING PARTY PAGE (wedding-party.html)
      ------------------------------------------------------------------------ */
-  body[data-page="wedding-party"] [data-mesh-id="Containeruhi7oinlineContent-gridContainer"] > [id="comp-mh9w4xud"],
+  body[data-page="wedding-party"] [data-mesh-id="Containeruhi7oinlineContent-gridContainer"]>[id="comp-mh9w4xud"],
   body[data-page="wedding-party"] #comp-mh9w4xud {
     width: 100% !important;
     min-width: 0 !important;
@@ -807,7 +870,7 @@ body[data-page="index"] #comp-l2isluew {
     grid-template-columns: 100% !important;
   }
 
-  body[data-page="wedding-party"] [data-mesh-id="comp-mh9w4xudinlineContent-gridContainer"] > [id="comp-mgu424z9"],
+  body[data-page="wedding-party"] [data-mesh-id="comp-mh9w4xudinlineContent-gridContainer"]>[id="comp-mgu424z9"],
   body[data-page="wedding-party"] #comp-mgu424z9 {
     width: calc(402 * var(--u)) !important;
     height: calc(136 * var(--u)) !important;
@@ -818,7 +881,7 @@ body[data-page="index"] #comp-l2isluew {
     grid-area: 1 / 1 / 2 / 2 !important;
   }
 
-  body[data-page="wedding-party"] [data-mesh-id="Containeruhi7oinlineContent-gridContainer"] > [id="comp-mgu3zvro"],
+  body[data-page="wedding-party"] [data-mesh-id="Containeruhi7oinlineContent-gridContainer"]>[id="comp-mgu3zvro"],
   body[data-page="wedding-party"] #comp-mgu3zvro {
     width: 100% !important;
     min-width: 0 !important;
@@ -897,9 +960,9 @@ body[data-page="index"] #comp-l2isluew {
   /* ------------------------------------------------------------------------
      6. RSVP PAGE (rsvp.html)
      ------------------------------------------------------------------------ */
-  body[data-page="rsvp"] [data-mesh-id="ContainernwfnzinlineContent-gridContainer"] > [id="comp-mh0tfk8d"],
+  body[data-page="rsvp"] [data-mesh-id="ContainernwfnzinlineContent-gridContainer"]>[id="comp-mh0tfk8d"],
   body[data-page="rsvp"] #comp-mh0tfk8d,
-  body[data-page="rsvp"] [data-mesh-id="ContainernwfnzinlineContent-gridContainer"] > [id="comp-mgvm6ge2"],
+  body[data-page="rsvp"] [data-mesh-id="ContainernwfnzinlineContent-gridContainer"]>[id="comp-mgvm6ge2"],
   body[data-page="rsvp"] #comp-mgvm6ge2 {
     width: 100% !important;
     min-width: 0 !important;
@@ -936,7 +999,7 @@ body[data-page="index"] #comp-l2isluew {
     box-sizing: border-box !important;
   }
 
-  body[data-page="rsvp"] [data-mesh-id="comp-mgvm6ge2inlineContent-gridContainer"] > [id="comp-mgvn7jvc"],
+  body[data-page="rsvp"] [data-mesh-id="comp-mgvm6ge2inlineContent-gridContainer"]>[id="comp-mgvn7jvc"],
   body[data-page="rsvp"] #comp-mgvn7jvc {
     width: 100% !important;
     height: auto !important;
@@ -944,7 +1007,7 @@ body[data-page="index"] #comp-l2isluew {
     margin: 0 auto calc(18 * var(--u)) !important;
   }
 
-  body[data-page="rsvp"] [data-mesh-id="comp-mgvm6ge2inlineContent-gridContainer"] > [id="comp-mgvp37pb"],
+  body[data-page="rsvp"] [data-mesh-id="comp-mgvm6ge2inlineContent-gridContainer"]>[id="comp-mgvp37pb"],
   body[data-page="rsvp"] #comp-mgvp37pb {
     width: calc(180 * var(--u)) !important;
     left: 0 !important;
@@ -959,7 +1022,7 @@ body[data-page="index"] #comp-l2isluew {
   /* ------------------------------------------------------------------------
      7. SCHEDULE PAGE (schedule-1.html)
      ------------------------------------------------------------------------ */
-  body[data-page="schedule-1"] [data-mesh-id="ContainerdbukzinlineContent-gridContainer"] > [id="comp-mh0zjtts"],
+  body[data-page="schedule-1"] [data-mesh-id="ContainerdbukzinlineContent-gridContainer"]>[id="comp-mh0zjtts"],
   body[data-page="schedule-1"] #comp-mh0zjtts {
     width: 100% !important;
     min-width: 0 !important;
@@ -981,7 +1044,7 @@ body[data-page="index"] #comp-l2isluew {
     box-sizing: border-box !important;
   }
 
-  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id^="comp-"] {
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"]>[id^="comp-"] {
     width: calc(280 * var(--u)) !important;
     left: calc(20 * var(--u)) !important;
     margin: 0 !important;
@@ -1013,11 +1076,11 @@ body[data-page="index"] #comp-l2isluew {
   }
 
   /* Saturday timeline items: left: 42px, width: 280px, text-align: start */
-  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id="comp-mh10fhtk"],
-  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id="comp-mh10hfdx"],
-  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id="comp-mh10ix30"],
-  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id="comp-mh10jxns"],
-  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"] > [id="comp-mh10kmcf"] {
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"]>[id="comp-mh10fhtk"],
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"]>[id="comp-mh10hfdx"],
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"]>[id="comp-mh10ix30"],
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"]>[id="comp-mh10jxns"],
+  body[data-page="schedule-1"] [data-mesh-id="comp-mh0zjttsinlineContent-gridContainer"]>[id="comp-mh10kmcf"] {
     left: calc(42 * var(--u)) !important;
     width: calc(270 * var(--u)) !important;
     margin-bottom: calc(10 * var(--u)) !important;
