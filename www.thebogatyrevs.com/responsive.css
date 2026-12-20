@@ -207,6 +207,581 @@ body[data-page="index"] #comp-l2isluew {
   #comp-mgvoypdr {
     transition: none !important;
   }
+
+  body[data-page="home-1"] .env-flap-3d,
+  body[data-page="home-1"] .env-closed-pocket,
+  body[data-page="home-1"] .env-pocket-window,
+  body[data-page="home-1"] .env-seal-pin,
+  body[data-page="home-1"] .env-closed-title,
+  body[data-page="home-1"] .env-closed-cta,
+  body[data-page="home-1"] [data-env-card],
+  body[data-page="home-1"] #SITE_FOOTER,
+  body[data-page="home-1"] #bgLayers_pageBackground_u1e76 .ayCf9D,
+  body[data-page="home-1"] #bgLayers_comp-mgtyd42f .ayCf9D {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   REVERSIBLE 3D WEDDING ENVELOPE (home-1.html)
+   Warm brown sealed landing -> smooth fade to white + navbar reveal on open
+   ========================================================================== */
+html:has(body[data-page="home-1"][data-env-state]),
+body[data-page="home-1"][data-env-state],
+body[data-page="home-1"][data-env-state] #bgLayers_pageBackground_u1e76 .ayCf9D,
+body[data-page="home-1"][data-env-state] #bgLayers_comp-mgtyd42f .ayCf9D {
+  background-color: #ffffff !important;
+  transition: background-color 1.45s cubic-bezier(0.37, 0, 0.22, 1);
+}
+
+html:has(body[data-page="home-1"][data-env-state="closed"]),
+body[data-page="home-1"][data-env-state="closed"],
+body[data-page="home-1"][data-env-state="closed"] #bgLayers_pageBackground_u1e76 .ayCf9D,
+body[data-page="home-1"][data-env-state="closed"] #bgLayers_comp-mgtyd42f .ayCf9D,
+html:has(body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"]),
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"],
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #bgLayers_pageBackground_u1e76 .ayCf9D,
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #bgLayers_comp-mgtyd42f .ayCf9D {
+  background-color: #332d2b !important;
+}
+
+body[data-page="home-1"][data-env-state="opening"],
+body[data-page="home-1"][data-env-state="opening"] #bgLayers_pageBackground_u1e76 .ayCf9D,
+body[data-page="home-1"][data-env-state="opening"] #bgLayers_comp-mgtyd42f .ayCf9D {
+  transition: background-color 1.5s cubic-bezier(0.37, 0, 0.22, 1) 0.14s;
+}
+
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"],
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #bgLayers_pageBackground_u1e76 .ayCf9D,
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #bgLayers_comp-mgtyd42f .ayCf9D {
+  transition: background-color 1.3s cubic-bezier(0.37, 0, 0.22, 1) 0.15s;
+}
+
+/* Hide navbar completely while envelope is sealed, reveal smoothly once opened */
+body[data-page="home-1"][data-env-state="closed"] #SITE_HEADER,
+body[data-page="home-1"][data-env-state="closed"] .mobile-top-bar,
+body[data-page="home-1"][data-env-state="opening"]:not([data-env-phase="cards"]) #SITE_HEADER,
+body[data-page="home-1"][data-env-state="opening"]:not([data-env-phase="cards"]) .mobile-top-bar,
+body[data-page="home-1"][data-env-state="closing"] #SITE_HEADER,
+body[data-page="home-1"][data-env-state="closing"] .mobile-top-bar {
+  opacity: 0 !important;
+  transform: translate3d(0, -100%, 0) !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+body[data-page="home-1"][data-env-state="opening"][data-env-phase="cards"] #SITE_HEADER,
+body[data-page="home-1"][data-env-state="opening"][data-env-phase="cards"] .mobile-top-bar {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+  visibility: visible !important;
+  transition:
+    transform 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.28s !important;
+}
+
+body[data-page="home-1"][data-env-state="closing"] #SITE_HEADER,
+body[data-page="home-1"][data-env-state="closing"] .mobile-top-bar {
+  transition:
+    transform 0.5s cubic-bezier(0.37, 0, 0.22, 1),
+    opacity 0.42s ease !important;
+}
+body[data-page="home-1"][data-env-state] #comp-mgtyhj99,
+body[data-page="home-1"][data-env-state] #comp-mgtyhj99 > .apPOZK,
+body[data-page="home-1"][data-env-state] #comp-mgtyhj99 .wixui-image {
+  overflow: visible !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  animation: none !important;
+}
+
+body[data-page="home-1"][data-env-state] #comp-mgtyhj99 {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 2 !important;
+  outline: none;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+body[data-page="home-1"][data-env-state] #comp-mgtyhj99:focus-visible .env-rig {
+  outline: 2px solid rgba(140, 101, 28, 0.55);
+  outline-offset: 8px;
+  border-radius: 6px;
+}
+
+body[data-page="home-1"][data-env-state="opening"] #comp-mgtyhj99,
+body[data-page="home-1"][data-env-state="closing"] #comp-mgtyhj99 {
+  cursor: default;
+}
+
+/* Keep the viewport neatly framed on the closed envelope until opened */
+body[data-page="home-1"][data-env-state="closed"] {
+  overflow: hidden !important;
+}
+
+body[data-page="home-1"][data-env-state="closed"] #comp-mgtyd42f {
+  min-height: calc(100vh - 96px);
+}
+
+/* Subtle centered elevation when closed (pure transform on the rig) */
+body[data-page="home-1"][data-env-state] .env-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-page="home-1"][data-env-state="closed"] .env-rig {
+  transform: translate3d(0, -23%, 0);
+}
+
+body[data-page="home-1"][data-env-state="closed"] #comp-mgtyhj99:hover .env-rig {
+  transform: translate3d(0, -23.8%, 0) scale(1.01);
+}
+
+/* Matching title ("YOU ARE INVITED / Our Nikah") above closed envelope */
+.env-closed-title {
+  position: absolute;
+  left: -15.18%;
+  width: 130.36%;
+  bottom: calc(100% + 14px);
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 -14px;
+  transition:
+    opacity 0.58s ease,
+    translate 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, translate;
+}
+
+.env-closed-title-img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Matching "CLICK TO OPEN" prompt below closed envelope */
+.env-closed-cta {
+  position: absolute;
+  left: 9.5%;
+  width: 81%;
+  top: calc(100% + 22px);
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 0.55s ease,
+    translate 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, translate;
+}
+
+.env-closed-cta-img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+body[data-page="home-1"][data-env-state="closed"] .env-closed-title,
+body[data-page="home-1"][data-env-state="closed"] .env-closed-cta {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-closed-title,
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-closed-cta {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.65s ease 0.72s,
+    translate 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.72s;
+}
+
+/* Envelope pocket body mapped strictly to open-envelope.png y=460..1236 (62.18% of 1248) */
+.env-body {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 36.86%;
+  height: 62.18%;
+  transform-style: preserve-3d;
+}
+
+/* Closed envelope white body aligned pixel-exact to .env-body
+   (paper bbox in 1880x1056 closed-envelope.png: x=9.89% w=78.83%, y=0.19% h=96.21%) */
+.env-closed-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 1;
+  transform: translateZ(-2px);
+  pointer-events: none;
+  overflow: visible;
+  transition: opacity 0.34s ease 0.24s;
+  will-change: opacity;
+}
+
+.env-closed-pocket-img {
+  position: absolute;
+  left: -12.546%;
+  top: -0.197%;
+  width: 126.855%;
+  height: 103.939%;
+  max-width: none !important;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Open envelope lower pocket (y=460..1236 of open-envelope.png, clipped at crease) */
+.env-pocket-window {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateZ(-1px);
+  pointer-events: none;
+  transition: opacity 0.32s ease 0.06s;
+  will-change: opacity;
+}
+
+.env-pocket-open-img {
+  position: absolute;
+  left: 0;
+  bottom: -1.55%;
+  width: 100%;
+  height: 160.82%;
+  max-width: none !important;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 3D hinged top flap (height = 460/776 = 59.28% of .env-body, folds 0deg -> -180deg) */
+.env-flap-3d {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 59.28%;
+  z-index: 3;
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg);
+  transition: transform 1.05s cubic-bezier(0.37, 0, 0.22, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.env-flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* Outer white paper flap face (visible from 0deg to -90deg) */
+.env-flap-front {
+  transform: rotateX(0deg) translateZ(1px);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 24%, 97% 32%, 52% 99%, 48% 99%, 3% 32%, 0% 24%);
+}
+
+.env-flap-front-img {
+  position: absolute;
+  left: -12.546%;
+  top: -0.332%;
+  width: 126.855%;
+  height: 175.336%;
+  max-width: none !important;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Clean soft-paper cover over the wax smudge at the flap tip (only visible once moving) */
+.env-flap-tip-patch {
+  position: absolute;
+  left: 38.5%;
+  width: 23%;
+  bottom: 0;
+  height: 30%;
+  background: radial-gradient(ellipse at 50% 82%, #e5e5e5 0%, #eaeaea 66%, rgba(234, 234, 234, 0) 100%);
+  opacity: 0;
+  transition: opacity 0.08s linear;
+  pointer-events: none;
+}
+
+body[data-page="home-1"][data-env-state="opening"] .env-flap-tip-patch,
+body[data-page="home-1"][data-env-state="open"] .env-flap-tip-patch,
+body[data-page="home-1"][data-env-state="closing"] .env-flap-tip-patch {
+  opacity: 1;
+}
+
+/* Inner flap face with the B&W couple photo (visible from -90deg to -180deg, upright & un-mirrored) */
+.env-flap-back {
+  transform: rotateX(180deg) translateZ(1px);
+}
+
+.env-flap-back-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 271.30%;
+  max-width: none !important;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Pinned intact gold "A&T" wax seal on the closed envelope (crossfades to open seal mid-swing) */
+.env-seal-pin {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 1;
+  transform: translateZ(3px);
+  pointer-events: none;
+  transition: opacity 0.28s ease 0.34s;
+  will-change: opacity;
+}
+
+.env-seal-pin-img {
+  position: absolute;
+  left: -12.546%;
+  top: -0.197%;
+  width: 126.855%;
+  height: 103.939%;
+  max-width: none !important;
+  clip-path: ellipse(8.2% 16.0% at 49.4% 57.6%);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Subtle warm glow behind the wax seal on closed state */
+.env-seal-glow {
+  position: absolute;
+  left: 41%;
+  top: 44%;
+  width: 18%;
+  height: 28%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(208, 170, 96, 0.38) 0%, rgba(208, 170, 96, 0) 70%);
+  opacity: 0;
+  transform: translateZ(2px);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 4;
+}
+
+body[data-page="home-1"][data-env-state="closed"] #comp-mgtyhj99:hover .env-seal-glow {
+  opacity: 1;
+}
+
+/* Open & Opening states: flap swings forward (+Z) and up (0deg -> 180deg), revealing upright inner photo */
+body[data-page="home-1"][data-env-state="opening"] .env-flap-3d,
+body[data-page="home-1"][data-env-state="open"] .env-flap-3d {
+  transform: rotateX(180deg);
+}
+
+body[data-page="home-1"][data-env-state="opening"] .env-pocket-window,
+body[data-page="home-1"][data-env-state="open"] .env-pocket-window {
+  opacity: 1;
+}
+
+body[data-page="home-1"][data-env-state="opening"] .env-closed-pocket,
+body[data-page="home-1"][data-env-state="open"] .env-closed-pocket {
+  opacity: 0;
+}
+
+body[data-page="home-1"][data-env-state="opening"] .env-seal-pin,
+body[data-page="home-1"][data-env-state="open"] .env-seal-pin {
+  opacity: 0;
+}
+
+/* Closing phase (cards retracting first, then flap folds forward & shut 180deg -> 0deg) */
+body[data-page="home-1"][data-env-state="closing"]:not([data-env-phase="flap"]) .env-flap-3d {
+  transform: rotateX(180deg);
+}
+
+body[data-page="home-1"][data-env-state="closing"]:not([data-env-phase="flap"]) .env-pocket-window {
+  opacity: 1;
+}
+
+body[data-page="home-1"][data-env-state="closing"]:not([data-env-phase="flap"]) .env-closed-pocket,
+body[data-page="home-1"][data-env-state="closing"]:not([data-env-phase="flap"]) .env-seal-pin {
+  opacity: 0;
+}
+
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-flap-3d {
+  transform: rotateX(0deg);
+  transition: transform 0.96s cubic-bezier(0.37, 0, 0.22, 1);
+}
+
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-closed-pocket {
+  opacity: 1;
+  transition: opacity 0.2s ease 0.56s;
+}
+
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-pocket-window {
+  opacity: 0;
+  transition: opacity 0.22s ease 0.66s;
+}
+
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-seal-pin {
+  opacity: 1;
+  transition: opacity 0.22s ease 0.72s;
+}
+
+/* Cards & decorative elements emerging/retracting strictly via GPU properties */
+body[data-page="home-1"][data-env-state] [data-env-card] {
+  animation: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+body[data-page="home-1"][data-env-state="closed"] [data-env-card] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  translate: var(--env-dx, 0px) var(--env-dy, 0px);
+  scale: 0.34;
+  transition: none !important;
+}
+
+body[data-page="home-1"][data-env-state="opening"] [data-env-card] {
+  opacity: 0;
+  visibility: visible !important;
+  pointer-events: none !important;
+  translate: var(--env-dx, 0px) var(--env-dy, 0px);
+  scale: 0.34;
+  will-change: opacity, translate, scale;
+  transition:
+    translate 0.86s cubic-bezier(0.22, 1, 0.36, 1) var(--env-open-delay, 0ms),
+    scale 0.86s cubic-bezier(0.22, 1, 0.36, 1) var(--env-open-delay, 0ms),
+    opacity 0.56s ease-out var(--env-open-delay, 0ms);
+}
+
+body[data-page="home-1"][data-env-state="opening"][data-env-phase="cards"] [data-env-card],
+body[data-page="home-1"][data-env-state="open"] [data-env-card] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  translate: 0px 0px;
+  scale: 1;
+}
+
+body[data-page="home-1"][data-env-state="open"] [data-env-card] {
+  pointer-events: auto !important;
+  will-change: auto;
+  transition: none;
+}
+
+body[data-page="home-1"][data-env-state="closing"] [data-env-card] {
+  opacity: 0 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  translate: var(--env-dx, 0px) var(--env-dy, 0px);
+  scale: 0.34;
+  will-change: opacity, translate, scale;
+  transition:
+    translate 0.68s cubic-bezier(0.55, 0.06, 0.68, 0.19) var(--env-close-delay, 0ms),
+    scale 0.68s cubic-bezier(0.55, 0.06, 0.68, 0.19) var(--env-close-delay, 0ms),
+    opacity 0.42s ease-in calc(var(--env-close-delay, 0ms) + 220ms);
+}
+
+body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] [data-env-card] {
+  visibility: hidden !important;
+}
+
+/* Explicit stacking order for emerging cards on both desktop and mobile */
+body[data-page="home-1"][data-env-state] #comp-mgtyqczw { z-index: 3 !important; }
+body[data-page="home-1"][data-env-state] #comp-mgtzh08p { z-index: 4 !important; }
+body[data-page="home-1"][data-env-state] #comp-mgu01y2i { z-index: 5 !important; }
+body[data-page="home-1"][data-env-state] #comp-mgtzomeb { z-index: 6 !important; }
+body[data-page="home-1"][data-env-state] #comp-mgtzlj5s { z-index: 7 !important; }
+body[data-page="home-1"][data-env-state] #comp-mgtzudly,
+body[data-page="home-1"][data-env-state] [data-mesh-id="comp-mgtzudly-rotated-wrapper"] { z-index: 8 !important; }
+body[data-page="home-1"][data-env-state] #comp-mgu02vjz { z-index: 9 !important; }
+body[data-page="home-1"][data-env-state] #comp-mgu050mr { z-index: 10 !important; }
+body[data-page="home-1"][data-env-state] #comp-mhr84a05 { z-index: 11 !important; }
+body[data-page="home-1"][data-env-state] #comp-mgu06nhp { z-index: 12 !important; }
+body[data-page="home-1"][data-env-state] #comp-mgtzwmwz { z-index: 3 !important; }
+
+/* Footer fades in last on open and out first on close */
+body[data-page="home-1"][data-env-state] #SITE_FOOTER {
+  transition: opacity 0.65s ease;
+}
+
+body[data-page="home-1"][data-env-state="closed"] #SITE_FOOTER,
+body[data-page="home-1"][data-env-state="closing"] #SITE_FOOTER {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.36s ease;
+}
+
+body[data-page="home-1"][data-env-state="opening"] #SITE_FOOTER {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body[data-page="home-1"][data-env-state="opening"][data-env-phase="cards"] #SITE_FOOTER {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.7s ease 0.85s;
+}
+
+body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+@media (max-width: 767px) {
+  body[data-page="home-1"][data-env-state="closed"] #comp-mgtyd42f {
+    min-height: 100vh;
+  }
+
+  body[data-page="home-1"][data-env-state="closed"] .env-rig {
+    transform: translate3d(0, clamp(-12px, 30vh - 170px, 95px), 0);
+  }
+
+  body[data-page="home-1"][data-env-state="closed"] #comp-mgtyhj99:hover .env-rig {
+    transform: translate3d(0, clamp(-12px, 30vh - 170px, 95px), 0);
+  }
+
+  .env-closed-title {
+    left: -13%;
+    width: 126%;
+    bottom: calc(100% + calc(8 * var(--u)));
+  }
+
+  .env-closed-cta {
+    left: 11%;
+    width: 78%;
+    top: calc(100% + calc(14 * var(--u)));
+  }
 }
 
 /* ==========================================================================
@@ -384,9 +959,9 @@ body[data-page="index"] #comp-l2isluew {
     letter-spacing: normal;
   }
 
-  /* Ensure images inside .wixui-image fill their container */
+  /* Ensure images inside .wixui-image fill their container (except custom 3D envelope layers) */
   .wixui-image .apPOZK,
-  .wixui-image img,
+  .wixui-image img:not([class^="env-"]),
   wow-image img {
     width: 100% !important;
     height: 100% !important;
