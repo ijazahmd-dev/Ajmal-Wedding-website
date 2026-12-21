@@ -1275,8 +1275,19 @@
           var prevPage = document.body.dataset.page;
           var nextPage = nextBody.dataset.page || '';
 
-          // Swap page-specific styles & metadata cleanly (shared base CSS & fonts stay cached!)
+          // Swap page-specific styles, background group, masterPage class & metadata cleanly
           syncPageStyles(nextDoc);
+          var curBg = document.getElementById('BACKGROUND_GROUP');
+          var nextBg = nextDoc.getElementById('BACKGROUND_GROUP');
+          if (curBg && nextBg) {
+            curBg.className = nextBg.className;
+            curBg.innerHTML = nextBg.innerHTML;
+          }
+          var curMp = document.getElementById('masterPage');
+          var nextMp = nextDoc.getElementById('masterPage');
+          if (curMp && nextMp) {
+            curMp.className = nextMp.className;
+          }
           document.title = nextDoc.title;
           document.body.dataset.page = nextPage;
 

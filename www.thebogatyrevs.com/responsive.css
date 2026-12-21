@@ -73,6 +73,16 @@ body {
   overflow-y: visible !important;
 }
 
+/* Keep Wix's background group fixed behind content so it never consumes flow height during soft nav */
+#BACKGROUND_GROUP {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
 /* Landing page full-bleed dark brown background */
 body[data-page="index"] {
   background-color: #332d2b;
@@ -2174,11 +2184,11 @@ body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
    ========================================================================== */
 .at-music-btn {
   position: fixed;
-  right: calc(20px + env(safe-area-inset-right, 0px));
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   z-index: 950;
-  width: 46px;
-  height: 46px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border-radius: 50%;
   border: 1.25px solid #c8a76a;
@@ -2225,7 +2235,7 @@ body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
 /* Subtle slow rotating champagne-gold dashed ring only while music is playing */
 .at-music-btn__ring {
   position: absolute;
-  inset: -4px;
+  inset: -3px;
   border-radius: 50%;
   border: 1px dashed rgba(200, 167, 106, 0.75);
   opacity: 0;
@@ -2255,8 +2265,8 @@ body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
 }
 
 .at-music-btn__icon {
-  width: 19px;
-  height: 19px;
+  width: 15px;
+  height: 15px;
   display: block;
   pointer-events: none;
 }
@@ -2273,15 +2283,15 @@ body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
 
 @media (max-width: 767px) {
   .at-music-btn {
-    right: calc(16px + env(safe-area-inset-right, 0px));
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    width: 44px;
-    height: 44px;
+    right: calc(14px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: 34px;
+    height: 34px;
   }
 
   .at-music-btn__icon {
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
   }
 }
 
