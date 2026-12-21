@@ -1,0 +1,37 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/www.thebogatyrevs.com", "destination": "/", "permanent": true },
+    { "source": "/www.thebogatyrevs.com/", "destination": "/", "permanent": true },
+    { "source": "/www.thebogatyrevs.com/index.html", "destination": "/", "permanent": true },
+    { "source": "/www.thebogatyrevs.com/home-1.html", "destination": "/", "permanent": true },
+    { "source": "/www.thebogatyrevs.com/details.html", "destination": "/details", "permanent": true },
+    { "source": "/www.thebogatyrevs.com/travel-stay.html", "destination": "/venue", "permanent": true },
+    { "source": "/www.thebogatyrevs.com/wedding-party.html", "destination": "/wedding-party", "permanent": true },
+    { "source": "/www.thebogatyrevs.com/schedule-1.html", "destination": "/schedule", "permanent": true },
+    { "source": "/www.thebogatyrevs.com/rsvp.html", "destination": "/rsvp", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/home-1.html", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/details.html", "destination": "/details", "permanent": true },
+    { "source": "/travel-stay", "destination": "/venue", "permanent": true },
+    { "source": "/travel-stay.html", "destination": "/venue", "permanent": true },
+    { "source": "/wedding-party.html", "destination": "/wedding-party", "permanent": true },
+    { "source": "/schedule-1.html", "destination": "/schedule", "permanent": true },
+    { "source": "/rsvp.html", "destination": "/rsvp", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/www.thebogatyrevs.com/home-1.html" },
+    { "source": "/details", "destination": "/www.thebogatyrevs.com/details.html" },
+    { "source": "/venue", "destination": "/www.thebogatyrevs.com/travel-stay.html" },
+    { "source": "/wedding-party", "destination": "/www.thebogatyrevs.com/wedding-party.html" },
+    { "source": "/schedule", "destination": "/www.thebogatyrevs.com/schedule-1.html" },
+    { "source": "/rsvp", "destination": "/www.thebogatyrevs.com/rsvp.html" },
+    { "source": "/assets/:path*", "destination": "/www.thebogatyrevs.com/assets/:path*" },
+    { "source": "/fonts/:path*", "destination": "/www.thebogatyrevs.com/fonts/:path*" },
+    { "source": "/vendor/:path*", "destination": "/www.thebogatyrevs.com/vendor/:path*" },
+    { "source": "/responsive.css", "destination": "/www.thebogatyrevs.com/responsive.css" },
+    { "source": "/responsive.js", "destination": "/www.thebogatyrevs.com/responsive.js" }
+  ]
+}
+

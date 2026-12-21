@@ -20,11 +20,44 @@
     window.__lenis = lenisInstance;
   }
 
+  var IS_MIRROR_PATH = /^\/www\.thebogatyrevs\.com(\/|$)/.test(window.location.pathname);
+
+  var CLEAN_URL_MAP = {
+    'home-1.html': '/',
+    'index.html': '/',
+    'details.html': '/details',
+    'travel-stay.html': '/venue',
+    'wedding-party.html': '/wedding-party',
+    'schedule-1.html': '/schedule',
+    'rsvp.html': '/rsvp',
+  };
+
+  function resolvePageUrl(file) {
+    if (IS_MIRROR_PATH) return file;
+    return CLEAN_URL_MAP[file] || file;
+  }
+
+  function initCleanUrls() {
+    if (IS_MIRROR_PATH) return;
+    var links = document.querySelectorAll('a[href]');
+    links.forEach(function (a) {
+      var raw = a.getAttribute('href');
+      if (!raw) return;
+      var parts = raw.split('#');
+      var pathOnly = parts[0].split('?')[0];
+      if (CLEAN_URL_MAP[pathOnly]) {
+        var next = CLEAN_URL_MAP[pathOnly];
+        if (parts[1]) next += '#' + parts[1];
+        a.setAttribute('href', next);
+      }
+    });
+  }
+
   var NAV_ITEMS = [
-    { label: 'HOME', href: 'home-1.html', external: false },
-    { label: 'DETAILS', href: 'details.html', external: false },
-    { label: 'TRAVEL & STAY', href: 'travel-stay.html', external: false },
-    { label: 'WEDDING PARTY', href: 'wedding-party.html', external: false },
+    { label: 'HOME', href: resolvePageUrl('home-1.html'), external: false },
+    { label: 'DETAILS', href: resolvePageUrl('details.html'), external: false },
+    { label: 'TRAVEL & STAY', href: resolvePageUrl('travel-stay.html'), external: false },
+    { label: 'WEDDING PARTY', href: resolvePageUrl('wedding-party.html'), external: false },
     {
       label: 'WEDDING INVITATION',
       href: 'https://inquisitive-jalebi-f63813.netlify.app/?g=Ajmal&b=Thasni&v=Galaxy+auditorium&a=Randathani%2CKottakkal&d=2026-12-31&t=10%3A00am+To+3%3A00pm&hj=Rajab+21+1448&p=7558882225&m=https%3A%2F%2Fshare.google%2FMjLjLdrDYw6ApZWeu&q=In+the+name+of+Allah%2C+the+Most+Gracious%2C+the+Most+Merciful&th=burgundy&pt=floral&fs=romantic',
@@ -35,7 +68,7 @@
       href: 'https://www.myregistry.com/wedding-registry/mercedes-cabrera-and-yunadi-bogatyrev-/5000326',
       external: true,
     },
-    { label: 'SCHEDULE', href: 'schedule-1.html', external: false },
+    { label: 'SCHEDULE', href: resolvePageUrl('schedule-1.html'), external: false },
   ];
 
   var LOGO_SRC = 'assets/monogram-black.png';
@@ -47,7 +80,7 @@
     var bar = document.createElement('div');
     bar.className = 'mobile-top-bar';
     bar.innerHTML =
-      '<a class="mobile-top-bar__logo" href="home-1.html" aria-label="Home">' +
+      '<a class="mobile-top-bar__logo" href="' + resolvePageUrl('home-1.html') + '" aria-label="Home">' +
       '<img src="' + LOGO_SRC + '" alt="A&amp;T" />' +
       '</a>' +
       '<button type="button" class="mobile-top-bar__toggle" aria-label="Open navigation menu" aria-expanded="false">' +
@@ -647,6 +680,7 @@
   }
 
   function onReady() {
+    initCleanUrls();
     initLenis();
     buildMobileNav();
     initNavbarScrollBehavior();
