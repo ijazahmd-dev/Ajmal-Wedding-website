@@ -1874,3 +1874,163 @@ body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
     margin-bottom: calc(20 * var(--u)) !important;
   }
 }
+
+/* ==========================================================================
+   MOBILE-FIRST INTERACTIVE CARDS (ambient glow, one-shot scroll entrance,
+   immediate tap feedback, subtle one-shot first-visit glow hint)
+   ========================================================================== */
+.ic-card,
+.ic-card .ic-link {
+  overflow: visible !important;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.ic-card .ic-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.28s ease,
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--ic-enter-delay, 0ms);
+  will-change: transform;
+}
+
+/* Subtle ambient glow tailored to each card's palette (follows exact PNG silhouette) */
+.ic-card.ic-theme--dark .ic-link {
+  filter:
+    drop-shadow(0 0 10px rgba(212, 175, 102, 0.30))
+    drop-shadow(0 4px 10px rgba(51, 45, 43, 0.14));
+}
+
+.ic-card.ic-theme--light .ic-link {
+  filter:
+    drop-shadow(0 0 10px rgba(176, 146, 98, 0.31))
+    drop-shadow(0 4px 11px rgba(51, 45, 43, 0.11));
+}
+
+/* One-shot scroll entrance for cards below the fold after envelope opens */
+.ic-card .ic-link.ic-pending {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(1);
+}
+
+.ic-card .ic-link.ic-entered {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Immediate tactile press feedback (works on touch & click without delaying navigation) */
+.ic-card.is-pressed .ic-link,
+.ic-card .ic-link:active {
+  transform: translate3d(0, 0, 0) scale(0.98) !important;
+  transition-duration: 0.12s;
+}
+
+.ic-card.ic-theme--dark.is-pressed .ic-link,
+.ic-card.ic-theme--dark .ic-link:active {
+  filter:
+    drop-shadow(0 0 16px rgba(212, 175, 102, 0.50))
+    drop-shadow(0 5px 14px rgba(51, 45, 43, 0.22));
+}
+
+.ic-card.ic-theme--light.is-pressed .ic-link,
+.ic-card.ic-theme--light .ic-link:active {
+  filter:
+    drop-shadow(0 0 16px rgba(176, 146, 98, 0.50))
+    drop-shadow(0 6px 15px rgba(51, 45, 43, 0.18));
+}
+
+/* Supplementary desktop hover enhancement */
+@media (hover: hover) and (pointer: fine) {
+  .ic-card .ic-link:hover {
+    transform: translate3d(0, -2px, 0) scale(1.005);
+  }
+
+  .ic-card.ic-theme--dark .ic-link:hover {
+    filter:
+      drop-shadow(0 0 15px rgba(212, 175, 102, 0.44))
+      drop-shadow(0 6px 14px rgba(51, 45, 43, 0.19));
+  }
+
+  .ic-card.ic-theme--light .ic-link:hover {
+    filter:
+      drop-shadow(0 0 15px rgba(176, 146, 98, 0.44))
+      drop-shadow(0 6px 14px rgba(51, 45, 43, 0.16));
+  }
+}
+
+/* One-shot subtle first-visit glow hint (runs ONCE per card, never loops) */
+@keyframes ic-glow-hint-dark {
+  0% {
+    filter:
+      drop-shadow(0 0 10px rgba(212, 175, 102, 0.30))
+      drop-shadow(0 4px 10px rgba(51, 45, 43, 0.14));
+  }
+  45% {
+    filter:
+      drop-shadow(0 0 17px rgba(212, 175, 102, 0.54))
+      drop-shadow(0 5px 14px rgba(51, 45, 43, 0.20));
+  }
+  100% {
+    filter:
+      drop-shadow(0 0 10px rgba(212, 175, 102, 0.30))
+      drop-shadow(0 4px 10px rgba(51, 45, 43, 0.14));
+  }
+}
+
+@keyframes ic-glow-hint-light {
+  0% {
+    filter:
+      drop-shadow(0 0 10px rgba(176, 146, 98, 0.31))
+      drop-shadow(0 4px 11px rgba(51, 45, 43, 0.11));
+  }
+  45% {
+    filter:
+      drop-shadow(0 0 17px rgba(176, 146, 98, 0.54))
+      drop-shadow(0 6px 14px rgba(51, 45, 43, 0.17));
+  }
+  100% {
+    filter:
+      drop-shadow(0 0 10px rgba(176, 146, 98, 0.31))
+      drop-shadow(0 4px 11px rgba(51, 45, 43, 0.11));
+  }
+}
+
+.ic-card.ic-theme--dark .ic-link.ic-hint {
+  animation: ic-glow-hint-dark 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.ic-card.ic-theme--light .ic-link.ic-hint {
+  animation: ic-glow-hint-light 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+/* Matching subtle glow + tactile tap feedback on Details page Map button */
+.ic-map-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+  filter: drop-shadow(0 0 8px rgba(176, 146, 98, 0.26)) drop-shadow(0 3px 8px rgba(51, 45, 43, 0.12));
+}
+
+.ic-map-btn.is-pressed,
+.ic-map-btn:active {
+  transform: scale(0.98) !important;
+  filter: drop-shadow(0 0 14px rgba(176, 146, 98, 0.46)) drop-shadow(0 4px 12px rgba(51, 45, 43, 0.18));
+}
+
+/* Respect prefers-reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  .ic-card .ic-link,
+  .ic-card .ic-link.ic-pending,
+  .ic-card .ic-link.ic-entered,
+  .ic-map-btn {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

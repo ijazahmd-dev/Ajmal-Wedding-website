@@ -687,12 +687,186 @@
     });
   }
 
+  function initInteractiveCards() {
+    var page = document.body.dataset.page;
+    if (page !== 'home-1' && page !== 'details') return;
+
+    var reducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function bindPressFeedback(el, target) {
+      function press() {
+        target.classList.add('is-pressed');
+      }
+      function release() {
+        target.classList.remove('is-pressed');
+      }
+      el.addEventListener('pointerdown', press, { passive: true });
+      el.addEventListener('pointerup', release, { passive: true });
+      el.addEventListener('pointercancel', release, { passive: true });
+      el.addEventListener('pointerleave', release, { passive: true });
+      el.addEventListener('blur', release, { passive: true });
+    }
+
+    if (page === 'details') {
+      var mapBtn = document.getElementById('comp-mh113elz');
+      if (mapBtn && mapBtn.dataset.icReady !== '1') {
+        mapBtn.dataset.icReady = '1';
+        mapBtn.classList.add('ic-map-btn');
+        var innerBtn = mapBtn.querySelector('a, button') || mapBtn;
+        bindPressFeedback(innerBtn, mapBtn);
+      }
+      return;
+    }
+
+    var CARD_CONFIG = [
+      { id: 'comp-mgtzlj5s', theme: 'dark', cls: 'ic-card--details' },
+      { id: 'comp-mgtzomeb', theme: 'light', cls: 'ic-card--invite' },
+      { id: 'comp-mhr84a05', theme: 'light', cls: 'ic-card--schedule' },
+      { id: 'comp-mgtzudly', theme: 'light', cls: 'ic-card--party' },
+      { id: 'comp-mgtzwmwz', theme: 'dark', cls: 'ic-card--venue' },
+    ];
+
+    var hintStorageKey = 'at_card_hint_seen_v2';
+    var hintAlreadyShown = false;
+    try {
+      hintAlreadyShown = window.sessionStorage.getItem(hintStorageKey) === '1';
+    } catch (e) {
+      hintAlreadyShown = false;
+    }
+
+    var entries = [];
+    CARD_CONFIG.forEach(function (cfg) {
+      var card = document.getElementById(cfg.id);
+      if (!card || card.dataset.icReady === '1') return;
+      var link = card.querySelector('a[data-testid="linkElement"]') || card.querySelector('a');
+      if (!link) return;
+
+      card.dataset.icReady = '1';
+      card.classList.add('ic-card', 'ic-theme--' + cfg.theme, cfg.cls);
+      link.classList.add('ic-link');
+
+      bindPressFeedback(link, card);
+      entries.push({ card: card, link: link, entered: false, hinted: false });
+    });
+
+    if (!entries.length) return;
+
+    function triggerHint(item, delayMs) {
+      if (reducedMotion || hintAlreadyShown || item.hinted) return;
+      item.hinted = true;
+      window.setTimeout(function () {
+        item.link.classList.add('ic-hint');
+        item.link.addEventListener(
+          'animationend',
+          function () {
+            item.link.classList.remove('ic-hint');
+          },
+          { once: true }
+        );
+      }, delayMs || 0);
+    }
+
+    function markHintSessionSeen() {
+      if (hintAlreadyShown) return;
+      try {
+        window.sessionStorage.setItem(hintStorageKey, '1');
+      } catch (e) {
+        // ignore storage restrictions
+      }
+    }
+
+    var observerStarted = false;
+    function startCardObserver() {
+      if (observerStarted) return;
+      observerStarted = true;
+
+      if (reducedMotion || typeof window.IntersectionObserver !== 'function') {
+        entries.forEach(function (item) {
+          item.entered = true;
+          item.link.classList.add('ic-entered');
+        });
+        return;
+      }
+
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var pending = [];
+
+      entries.forEach(function (item, idx) {
+        var rect = item.card.getBoundingClientRect();
+        if (rect.top < vh * 0.96 && rect.bottom > 0) {
+          item.entered = true;
+          item.link.classList.add('ic-entered');
+          triggerHint(item, 280 + idx * 140);
+        } else {
+          item.link.classList.add('ic-pending');
+          pending.push(item);
+        }
+      });
+
+      if (!pending.length) {
+        markHintSessionSeen();
+        return;
+      }
+
+      var obs = new window.IntersectionObserver(
+        function (ioEntries, observer) {
+          var batch = ioEntries.filter(function (e) {
+            return e.isIntersecting;
+          });
+          if (!batch.length) return;
+
+          batch.forEach(function (e, i) {
+            var item = entries.find(function (it) {
+              return it.card === e.target;
+            });
+            if (!item || item.entered) return;
+            item.entered = true;
+            item.link.style.setProperty('--ic-enter-delay', Math.min(i * 90, 270) + 'ms');
+            window.requestAnimationFrame(function () {
+              item.link.classList.remove('ic-pending');
+              item.link.classList.add('ic-entered');
+            });
+            triggerHint(item, 420 + i * 130);
+            observer.unobserve(e.target);
+          });
+
+          if (entries.every(function (it) { return it.entered; })) {
+            markHintSessionSeen();
+          }
+        },
+        { root: null, rootMargin: '0px 0px -6% 0px', threshold: 0.14 }
+      );
+
+      pending.forEach(function (item) {
+        obs.observe(item.card);
+      });
+    }
+
+    // Activate scroll-entrance & first-visit hint cleanly once the envelope reaches "open"
+    if (document.body.dataset.envState === 'open') {
+      startCardObserver();
+    } else if (typeof window.MutationObserver === 'function') {
+      var envWatcher = new window.MutationObserver(function () {
+        if (document.body.dataset.envState === 'open') {
+          envWatcher.disconnect();
+          startCardObserver();
+        }
+      });
+      envWatcher.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['data-env-state'],
+      });
+    }
+  }
+
   function onReady() {
     initCleanUrls();
     initLenis();
     buildMobileNav();
     initNavbarScrollBehavior();
     initInteractiveEnvelope();
+    initInteractiveCards();
     initScrollReveal();
   }
 
