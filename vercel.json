@@ -1,4 +1,5 @@
 {
+  "outputDirectory": ".",
   "trailingSlash": false,
   "redirects": [
     { "source": "/www.thebogatyrevs.com", "destination": "/", "permanent": true },
