@@ -257,17 +257,27 @@ body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #bgLay
   transition: background-color 1.3s cubic-bezier(0.37, 0, 0.22, 1) 0.15s;
 }
 
-/* Hide navbar completely while envelope is sealed, reveal smoothly once opened */
+/* Hide navbar completely while envelope is sealed, reveal/hide smoothly on open/close */
 body[data-page="home-1"][data-env-state="closed"] #SITE_HEADER,
 body[data-page="home-1"][data-env-state="closed"] .mobile-top-bar,
 body[data-page="home-1"][data-env-state="opening"]:not([data-env-phase="cards"]) #SITE_HEADER,
-body[data-page="home-1"][data-env-state="opening"]:not([data-env-phase="cards"]) .mobile-top-bar,
+body[data-page="home-1"][data-env-state="opening"]:not([data-env-phase="cards"]) .mobile-top-bar {
+  opacity: 0 !important;
+  transform: translate3d(0, -100%, 0) !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
 body[data-page="home-1"][data-env-state="closing"] #SITE_HEADER,
 body[data-page="home-1"][data-env-state="closing"] .mobile-top-bar {
   opacity: 0 !important;
   transform: translate3d(0, -100%, 0) !important;
   pointer-events: none !important;
   visibility: hidden !important;
+  transition:
+    transform 0.5s cubic-bezier(0.37, 0, 0.22, 1),
+    opacity 0.42s ease,
+    visibility 0s linear 0.5s !important;
 }
 
 body[data-page="home-1"][data-env-state="opening"][data-env-phase="cards"] #SITE_HEADER,
@@ -278,13 +288,6 @@ body[data-page="home-1"][data-env-state="opening"][data-env-phase="cards"] .mobi
   transition:
     transform 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
     opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.28s !important;
-}
-
-body[data-page="home-1"][data-env-state="closing"] #SITE_HEADER,
-body[data-page="home-1"][data-env-state="closing"] .mobile-top-bar {
-  transition:
-    transform 0.5s cubic-bezier(0.37, 0, 0.22, 1),
-    opacity 0.42s ease !important;
 }
 body[data-page="home-1"][data-env-state] #comp-mgtyhj99,
 body[data-page="home-1"][data-env-state] #comp-mgtyhj99 > .apPOZK,
@@ -317,16 +320,27 @@ body[data-page="home-1"][data-env-state="closing"] #comp-mgtyhj99 {
   cursor: default;
 }
 
-/* Keep the viewport neatly framed on the closed envelope until opened */
+/* Keep the viewport neatly framed on the closed envelope without shifting layout */
+html:has(body[data-page="home-1"][data-env-state]) {
+  scrollbar-gutter: stable;
+}
+
+html:has(body[data-page="home-1"][data-env-state="closed"]) {
+  scrollbar-color: rgba(255, 255, 255, 0.22) #332d2b;
+}
+
 body[data-page="home-1"][data-env-state="closed"] {
   overflow: hidden !important;
 }
 
-body[data-page="home-1"][data-env-state="closed"] #comp-mgtyd42f {
-  min-height: calc(100vh - 96px);
+@media (min-width: 768px) {
+  /* Static subtle upward offset shared across ALL states so closed title+envelope+CTA fit 820px height cleanly with 0px shift */
+  body[data-page="home-1"][data-env-state] #comp-mgtyd42f {
+    margin-top: -42px !important;
+  }
 }
 
-/* Subtle centered elevation when closed (pure transform on the rig) */
+/* Keep the envelope rig 100% stationary across closed, opening, open, and closing states */
 body[data-page="home-1"][data-env-state] .env-rig {
   position: relative;
   width: 100%;
@@ -334,15 +348,8 @@ body[data-page="home-1"][data-env-state] .env-rig {
   perspective: 1400px;
   perspective-origin: 50% 42%;
   transform-style: preserve-3d;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-body[data-page="home-1"][data-env-state="closed"] .env-rig {
-  transform: translate3d(0, -23%, 0);
-}
-
-body[data-page="home-1"][data-env-state="closed"] #comp-mgtyhj99:hover .env-rig {
-  transform: translate3d(0, -23.8%, 0) scale(1.01);
+  transform: none !important;
+  transition: none !important;
 }
 
 /* Matching title ("YOU ARE INVITED / Our Nikah") above closed envelope */
@@ -374,9 +381,9 @@ body[data-page="home-1"][data-env-state="closed"] #comp-mgtyhj99:hover .env-rig 
 /* Matching "CLICK TO OPEN" prompt below closed envelope */
 .env-closed-cta {
   position: absolute;
-  left: 9.5%;
-  width: 81%;
-  top: calc(100% + 22px);
+  left: 16%;
+  width: 68%;
+  top: calc(100% + 12px);
   z-index: 6;
   pointer-events: none;
   opacity: 0;
@@ -450,10 +457,13 @@ body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-c
   -webkit-user-drag: none;
 }
 
-/* Open envelope lower pocket (y=460..1236 of open-envelope.png, clipped at crease) */
+/* Open envelope lower pocket (y=460..1236 of open-envelope.png, 1px overlap eliminates crease hairline) */
 .env-pocket-window {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: -1px;
+  bottom: 0;
   z-index: 2;
   overflow: hidden;
   opacity: 0;
@@ -759,18 +769,6 @@ body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
 }
 
 @media (max-width: 767px) {
-  body[data-page="home-1"][data-env-state="closed"] #comp-mgtyd42f {
-    min-height: 100vh;
-  }
-
-  body[data-page="home-1"][data-env-state="closed"] .env-rig {
-    transform: translate3d(0, clamp(-12px, 30vh - 170px, 95px), 0);
-  }
-
-  body[data-page="home-1"][data-env-state="closed"] #comp-mgtyhj99:hover .env-rig {
-    transform: translate3d(0, clamp(-12px, 30vh - 170px, 95px), 0);
-  }
-
   .env-closed-title {
     left: -13%;
     width: 126%;
