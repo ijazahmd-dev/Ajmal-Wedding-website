@@ -286,16 +286,21 @@
       '#comp-mgvoypdr',
     ];
     var navElements = [];
-    selectors.forEach(function (sel) {
-      var el = document.querySelector(sel);
-      if (el) navElements.push(el);
-    });
-    if (!navElements.length) return;
-
     var HIDE_THRESHOLD = 16;
     var SHOW_THRESHOLD = 8;
     var isHidden = null;
     var ticking = false;
+
+    function refreshNavElements() {
+      navElements = [];
+      selectors.forEach(function (sel) {
+        var el = document.querySelector(sel);
+        if (el) navElements.push(el);
+      });
+    }
+
+    refreshNavElements();
+    if (!navElements.length) return;
 
     function getScrollTop(eventScroll) {
       if (typeof eventScroll === 'number' && !isNaN(eventScroll)) {
@@ -349,6 +354,16 @@
         applyState(getScrollTop(eventScroll));
       });
     }
+
+    // Expose refresh hook so soft navigation reuses the single listener cleanly
+    window.__refreshNavState = function () {
+      refreshNavElements();
+      isHidden = null;
+      navElements.forEach(function (el) {
+        el.classList.remove('is-nav-hidden');
+      });
+      applyState(getScrollTop());
+    };
 
     // Set initial visibility synchronously so mid-page reloads never flash
     applyState(getScrollTop());
@@ -565,12 +580,15 @@
       );
     }
 
+    var hasOpenedInSession = Boolean(window.__atEnvelopeOpened);
+
     function openEnvelope() {
       if (isBusy || state !== 'closed') return;
       clearTimers();
 
       if (reducedMotion) {
         state = 'open';
+        window.__atEnvelopeOpened = true;
         document.body.dataset.envState = 'open';
         delete document.body.dataset.envPhase;
         setAccessibility(true);
@@ -592,6 +610,7 @@
 
       schedule(function () {
         state = 'open';
+        window.__atEnvelopeOpened = true;
         document.body.dataset.envState = 'open';
         delete document.body.dataset.envPhase;
         isBusy = false;
@@ -657,10 +676,18 @@
       }
     }
 
-    // Measure offsets before locking into initial closed state so closed coordinates are exact
+    // Measure offsets before locking into initial state so coordinates are exact
     measureOffsets();
-    document.body.dataset.envState = 'closed';
-    if (getScrollTop() > 0) window.scrollTo(0, 0);
+    if (hasOpenedInSession && window.__atSoftNavReturn) {
+      state = 'open';
+      document.body.dataset.envState = 'open';
+      delete document.body.dataset.envPhase;
+      setAccessibility(true);
+    } else {
+      document.body.dataset.envState = 'closed';
+      if (getScrollTop() > 0) window.scrollTo(0, 0);
+    }
+    window.__atSoftNavReturn = false;
 
     // Re-measure cleanly after fonts/layout settle and on debounced window resize
     window.addEventListener('load', function () {
@@ -873,6 +900,480 @@
     }
   }
 
+  /* ==========================================================================
+     PERSISTENT BACKGROUND MUSIC (single shared <audio> instance + soft fades)
+     ========================================================================== */
+  var MUSIC_CONFIG = {
+    src: window.WEDDING_MUSIC_SRC || '/audio/wedding-song.mp3',
+    targetVolume: 0.42,
+    fadeInMs: 900,
+    fadeOutMs: 550,
+    storageKey: 'at_bg_music_pref_v1',
+  };
+
+  function initBackgroundMusic() {
+    if (document.getElementById('at-music-btn')) return;
+
+    var audio = document.getElementById('at-bg-audio');
+    if (!audio) {
+      audio = document.createElement('audio');
+      audio.id = 'at-bg-audio';
+      audio.src = MUSIC_CONFIG.src;
+      audio.loop = true;
+      audio.preload = 'metadata';
+      audio.playsInline = true;
+      audio.setAttribute('playsinline', '');
+      audio.setAttribute('aria-hidden', 'true');
+      audio.volume = 0;
+      document.body.appendChild(audio);
+    }
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'at-music-btn';
+    btn.className = 'at-music-btn is-paused';
+    btn.setAttribute('aria-label', 'Play background music');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('title', 'Play background music');
+    btn.innerHTML =
+      '<span class="at-music-btn__ring" aria-hidden="true"></span>' +
+      '<svg class="at-music-btn__icon at-music-btn__icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M9 18V6l11-2v12"></path>' +
+        '<circle cx="6.5" cy="18" r="2.5"></circle>' +
+        '<circle cx="17.5" cy="16" r="2.5"></circle>' +
+      '</svg>' +
+      '<svg class="at-music-btn__icon at-music-btn__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M9 18V6l11-2v12"></path>' +
+        '<circle cx="6.5" cy="18" r="2.5"></circle>' +
+        '<circle cx="17.5" cy="16" r="2.5"></circle>' +
+        '<line x1="3.5" y1="3.5" x2="20.5" y2="20.5"></line>' +
+      '</svg>';
+    document.body.appendChild(btn);
+
+    var fadeRaf = null;
+    var fadeToken = 0;
+    var hasAudioError = false;
+    var interactionBound = false;
+    var autoplayAttempted = false;
+
+    function readPref() {
+      try {
+        return window.localStorage.getItem(MUSIC_CONFIG.storageKey);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writePref(val) {
+      try {
+        window.localStorage.setItem(MUSIC_CONFIG.storageKey, val);
+      } catch (e) {
+        // ignore storage restrictions
+      }
+    }
+
+    function setVisualState(isPlaying) {
+      btn.classList.toggle('is-playing', isPlaying);
+      btn.classList.toggle('is-paused', !isPlaying);
+      btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+      var label = isPlaying ? 'Pause background music' : 'Play background music';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+
+    function cancelFade() {
+      fadeToken++;
+      if (fadeRaf !== null) {
+        window.cancelAnimationFrame(fadeRaf);
+        fadeRaf = null;
+      }
+    }
+
+    function fadeVolume(to, durationMs, onDone) {
+      cancelFade();
+      var token = fadeToken;
+      var from = 0;
+      try {
+        from = audio.volume;
+      } catch (e) {
+        if (onDone) onDone();
+        return;
+      }
+      var start = performance.now();
+      var dur = Math.max(80, durationMs);
+
+      function step(now) {
+        if (token !== fadeToken) return;
+        var t = Math.min(1, (now - start) / dur);
+        // Smooth ease-in-out
+        var eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        try {
+          audio.volume = Math.max(0, Math.min(1, from + (to - from) * eased));
+        } catch (e) {
+          // iOS Safari ignores programmatic volume changes; finish silently
+        }
+        if (t < 1) {
+          fadeRaf = window.requestAnimationFrame(step);
+        } else {
+          fadeRaf = null;
+          if (onDone) onDone();
+        }
+      }
+
+      fadeRaf = window.requestAnimationFrame(step);
+    }
+
+    function removeFirstInteractionListeners() {
+      if (!interactionBound) return;
+      interactionBound = false;
+      document.removeEventListener('pointerdown', onFirstInteraction, true);
+      document.removeEventListener('touchend', onFirstInteraction, true);
+      document.removeEventListener('keydown', onFirstInteraction, true);
+    }
+
+    function startPlayback(fromUserGesture) {
+      if (hasAudioError) {
+        setVisualState(false);
+        return;
+      }
+      try {
+        if (audio.paused) {
+          audio.volume = 0;
+        }
+      } catch (e) {
+        // ignore read-only volume platforms
+      }
+
+      var playPromise;
+      try {
+        playPromise = audio.play();
+      } catch (e) {
+        setVisualState(false);
+        return;
+      }
+
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(function () {
+            removeFirstInteractionListeners();
+            setVisualState(true);
+            fadeVolume(MUSIC_CONFIG.targetVolume, MUSIC_CONFIG.fadeInMs);
+          })
+          .catch(function () {
+            setVisualState(false);
+            if (!fromUserGesture && readPref() !== 'off') {
+              bindFirstInteraction();
+            }
+          });
+      } else {
+        removeFirstInteractionListeners();
+        setVisualState(true);
+        fadeVolume(MUSIC_CONFIG.targetVolume, MUSIC_CONFIG.fadeInMs);
+      }
+    }
+
+    function pausePlayback() {
+      removeFirstInteractionListeners();
+      setVisualState(false);
+      if (audio.paused) return;
+      fadeVolume(0, MUSIC_CONFIG.fadeOutMs, function () {
+        try {
+          audio.pause();
+        } catch (e) {
+          // ignore
+        }
+      });
+    }
+
+    function onFirstInteraction(e) {
+      if (e && e.target && btn.contains(e.target)) {
+        // Let the button's own click handler manage toggle cleanly without double firing
+        removeFirstInteractionListeners();
+        return;
+      }
+      removeFirstInteractionListeners();
+      if (readPref() === 'off') return;
+      startPlayback(true);
+    }
+
+    function bindFirstInteraction() {
+      if (interactionBound || hasAudioError) return;
+      interactionBound = true;
+      document.addEventListener('pointerdown', onFirstInteraction, true);
+      document.addEventListener('touchend', onFirstInteraction, true);
+      document.addEventListener('keydown', onFirstInteraction, true);
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      removeFirstInteractionListeners();
+      if (hasAudioError) {
+        // Allow retrying once in case user replaced the audio file
+        hasAudioError = false;
+        audio.load();
+      }
+      if (audio.paused || btn.classList.contains('is-paused')) {
+        writePref('on');
+        startPlayback(true);
+      } else {
+        writePref('off');
+        pausePlayback();
+      }
+    });
+
+    audio.addEventListener('error', function () {
+      hasAudioError = true;
+      cancelFade();
+      removeFirstInteractionListeners();
+      setVisualState(false);
+      btn.classList.add('is-unavailable');
+    });
+
+    audio.addEventListener('canplay', function () {
+      hasAudioError = false;
+      btn.classList.remove('is-unavailable');
+    });
+
+    audio.addEventListener('ended', function () {
+      // Defensive fallback alongside loop=true
+      if (readPref() !== 'off' && !hasAudioError) {
+        audio.currentTime = 0;
+        startPlayback(true);
+      }
+    });
+
+    // Respect explicit saved preference; never autoplay when visitor turned music off
+    var pref = readPref();
+    if (pref === 'off') {
+      setVisualState(false);
+    } else if (!autoplayAttempted) {
+      autoplayAttempted = true;
+      startPlayback(false);
+    }
+  }
+
+  /* ==========================================================================
+     SEAMLESS SOFT NAVIGATION (keeps single <audio> instance playing with 0 gap
+     and eliminates abrupt full-page reloads across all internal wedding routes)
+     ========================================================================== */
+  function initSoftNavigation() {
+    if (window.__atSoftNavBound) return;
+    window.__atSoftNavBound = true;
+
+    var pageCache = new Map();
+    var isNavigating = false;
+    var INTERNAL_PATHS = {
+      '/': true,
+      '/details': true,
+      '/venue': true,
+      '/wedding-party': true,
+      '/schedule': true,
+      '/rsvp': true,
+      '/home-1.html': true,
+      '/details.html': true,
+      '/travel-stay.html': true,
+      '/wedding-party.html': true,
+      '/schedule-1.html': true,
+      '/rsvp.html': true,
+    };
+
+    function isPageSpecificStyle(el) {
+      if (!el || el.tagName !== 'STYLE') return false;
+      if (el.id && /^(css_|stylableCss_|compCssMappers_)/.test(el.id) && el.id !== 'css_masterPage') {
+        return true;
+      }
+      var dh = el.getAttribute('data-href') || '';
+      if (dh && (/StylableButton/.test(dh) || /events-viewer/.test(dh))) {
+        return true;
+      }
+      return false;
+    }
+
+    function syncPageStyles(nextDoc) {
+      var head = document.head;
+      var currentStyles = Array.from(head.querySelectorAll('style'));
+      currentStyles.forEach(function (el) {
+        if (isPageSpecificStyle(el)) {
+          el.parentNode.removeChild(el);
+        }
+      });
+
+      var nextStyles = Array.from(nextDoc.head.querySelectorAll('style'));
+      var anchor = head.querySelector('link[href^="responsive.css"]');
+      nextStyles.forEach(function (el) {
+        if (!isPageSpecificStyle(el)) return;
+        var clone = document.createElement('style');
+        if (el.id) clone.id = el.id;
+        Array.from(el.attributes).forEach(function (attr) {
+          if (attr.name !== 'id') clone.setAttribute(attr.name, attr.value);
+        });
+        clone.textContent = el.textContent;
+        if (anchor && anchor.parentNode) {
+          anchor.parentNode.insertBefore(clone, anchor);
+        } else {
+          head.appendChild(clone);
+        }
+      });
+    }
+
+    function fetchPageHtml(url) {
+      if (pageCache.has(url)) {
+        return Promise.resolve(pageCache.get(url));
+      }
+      return window.fetch(url, { credentials: 'same-origin' }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text().then(function (text) {
+          pageCache.set(url, text);
+          return text;
+        });
+      });
+    }
+
+    function closeMobileMenuIfOpen() {
+      var overlay = document.querySelector('.mobile-menu-overlay.is-open');
+      if (!overlay) return;
+      overlay.classList.remove('is-open');
+      var toggleBtn = document.querySelector('.mobile-top-bar__toggle');
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      if (lenisInstance && typeof lenisInstance.start === 'function') {
+        lenisInstance.start();
+      }
+    }
+
+    function navigateTo(url, pushHistory) {
+      if (isNavigating) return;
+      var parsedUrl;
+      try {
+        parsedUrl = new URL(url, window.location.href);
+      } catch (e) {
+        window.location.href = url;
+        return;
+      }
+
+      var cacheKey = parsedUrl.pathname;
+      if (parsedUrl.pathname === window.location.pathname && parsedUrl.hash) {
+        return;
+      }
+
+      isNavigating = true;
+      closeMobileMenuIfOpen();
+
+      var mainEl = document.getElementById('PAGES_CONTAINER');
+      if (mainEl) mainEl.classList.add('is-swapping');
+
+      fetchPageHtml(cacheKey)
+        .then(function (html) {
+          var parser = new window.DOMParser();
+          var nextDoc = parser.parseFromString(html, 'text/html');
+          var nextMain = nextDoc.getElementById('PAGES_CONTAINER');
+          var nextBody = nextDoc.body;
+          if (!nextMain || !mainEl || !nextBody) {
+            throw new Error('Missing page shell');
+          }
+
+          var prevPage = document.body.dataset.page;
+          var nextPage = nextBody.dataset.page || '';
+
+          // Swap page-specific styles & metadata cleanly (shared base CSS & fonts stay cached!)
+          syncPageStyles(nextDoc);
+          document.title = nextDoc.title;
+          document.body.dataset.page = nextPage;
+
+          if (nextPage === 'home-1') {
+            window.__atSoftNavReturn = Boolean(window.__atEnvelopeOpened && prevPage && prevPage !== 'home-1');
+          } else {
+            delete document.body.dataset.envState;
+            delete document.body.dataset.envPhase;
+          }
+
+          // Replace only <main id="PAGES_CONTAINER"> so <audio> & floating button never restart
+          mainEl.innerHTML = nextMain.innerHTML;
+
+          if (pushHistory) {
+            window.history.pushState({ atSoftNav: true }, '', parsedUrl.pathname + parsedUrl.search + parsedUrl.hash);
+          }
+
+          // Reset scroll position to top cleanly
+          if (lenisInstance && typeof lenisInstance.scrollTo === 'function') {
+            lenisInstance.scrollTo(0, { immediate: true });
+          }
+          window.scrollTo(0, 0);
+
+          // Re-initialize page features without duplicating global listeners
+          initCleanUrls();
+          if (typeof window.__refreshNavState === 'function') {
+            window.__refreshNavState();
+          }
+          if (nextPage === 'home-1') {
+            initInteractiveEnvelope();
+          }
+          initInteractiveCards();
+          initScrollReveal();
+
+          if (lenisInstance && typeof lenisInstance.resize === 'function') {
+            lenisInstance.resize();
+          }
+
+          window.requestAnimationFrame(function () {
+            mainEl.classList.remove('is-swapping');
+            isNavigating = false;
+          });
+        })
+        .catch(function () {
+          isNavigating = false;
+          window.location.href = parsedUrl.href;
+        });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      var anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!anchor) return;
+      if (anchor.hasAttribute('download')) return;
+      var target = anchor.getAttribute('target');
+      if (target && target !== '_self') return;
+
+      var rawHref = anchor.getAttribute('href');
+      if (!rawHref || rawHref.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(rawHref)) {
+        return;
+      }
+
+      var resolved;
+      try {
+        resolved = new URL(anchor.href, window.location.href);
+      } catch (err) {
+        return;
+      }
+
+      if (resolved.origin !== window.location.origin) return;
+
+      var pathKey = resolved.pathname;
+      if (!INTERNAL_PATHS[pathKey]) return;
+
+      // Same page without hash -> scroll smoothly to top without reloading
+      if (pathKey === window.location.pathname && !resolved.hash) {
+        e.preventDefault();
+        closeMobileMenuIfOpen();
+        if (lenisInstance && typeof lenisInstance.scrollTo === 'function') {
+          lenisInstance.scrollTo(0, { duration: 0.65 });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      e.preventDefault();
+      navigateTo(resolved.href, true);
+    });
+
+    window.addEventListener('popstate', function () {
+      navigateTo(window.location.href, false);
+    });
+  }
+
   function onReady() {
     initCleanUrls();
     initLenis();
@@ -881,6 +1382,8 @@
     initInteractiveEnvelope();
     initInteractiveCards();
     initScrollReveal();
+    initBackgroundMusic();
+    initSoftNavigation();
   }
 
   if (document.readyState === 'loading') {

@@ -31,7 +31,29 @@
     { "source": "/fonts/:path*", "destination": "/www.thebogatyrevs.com/fonts/:path*" },
     { "source": "/vendor/:path*", "destination": "/www.thebogatyrevs.com/vendor/:path*" },
     { "source": "/responsive.css", "destination": "/www.thebogatyrevs.com/responsive.css" },
-    { "source": "/responsive.js", "destination": "/www.thebogatyrevs.com/responsive.js" }
+    { "source": "/responsive.js", "destination": "/www.thebogatyrevs.com/responsive.js" },
+    { "source": "/audio/:path*", "destination": "/public/audio/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/vendor/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/audio/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" },
+        { "key": "Accept-Ranges", "value": "bytes" }
+      ]
+    }
   ]
 }
 

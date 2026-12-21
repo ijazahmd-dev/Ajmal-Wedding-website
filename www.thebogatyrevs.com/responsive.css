@@ -1,12 +1,12 @@
-/* Local font-face fallbacks so typography works reliably both offline and online */
+/* Local font-face declarations — preloaded and cached immutably so text never flashes fallback fonts */
 @font-face {
-  font-display: swap;
+  font-display: block;
   font-family: 'wf_ced5802bdd1a4657a1c0e2161';
   src: url('fonts/calmius.woff2') format('woff2');
 }
 
 @font-face {
-  font-display: swap;
+  font-display: block;
   font-family: 'din-next-w01-light';
   font-style: normal;
   font-weight: 400;
@@ -14,11 +14,28 @@
 }
 
 @font-face {
-  font-display: swap;
+  font-display: block;
   font-family: 'avenir-lt-w01_35-light1475496';
   font-style: normal;
   font-weight: 400;
   src: url('fonts/avenir-lt-light.woff2') format('woff2');
+}
+
+/* Smooth native cross-document page transitions (Chrome, Android, Edge, Safari 18.2+) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.24s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
 }
 
 /* Lenis smooth scroll styles */
@@ -2136,5 +2153,143 @@ body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
 
   .ic-card--venue .ic-corner-badge {
     transform: translate(-50%, -50%) !important;
+  }
+}
+
+/* ==========================================================================
+   SEAMLESS SOFT NAVIGATION FADE
+   ========================================================================== */
+#PAGES_CONTAINER {
+  opacity: 1;
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#PAGES_CONTAINER.is-swapping {
+  opacity: 0;
+  transition-duration: 0.14s;
+}
+
+/* ==========================================================================
+   FLOATING BACKGROUND MUSIC CONTROL (bottom-right, safe-area aware)
+   ========================================================================== */
+.at-music-btn {
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 950;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.25px solid #c8a76a;
+  background: rgba(250, 247, 242, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #332d2b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  box-shadow:
+    0 4px 14px rgba(51, 45, 43, 0.16),
+    0 0 12px rgba(200, 167, 106, 0.28);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s ease,
+    background-color 0.24s ease,
+    opacity 0.24s ease;
+}
+
+.at-music-btn:hover {
+  transform: translate3d(0, -1px, 0) scale(1.04);
+  box-shadow:
+    0 6px 18px rgba(51, 45, 43, 0.2),
+    0 0 16px rgba(200, 167, 106, 0.42);
+}
+
+.at-music-btn:active {
+  transform: scale(0.95);
+}
+
+.at-music-btn:focus-visible {
+  outline: 2px solid #8c651c;
+  outline-offset: 3px;
+}
+
+.at-music-btn.is-unavailable {
+  opacity: 0.72;
+}
+
+/* Subtle slow rotating champagne-gold dashed ring only while music is playing */
+.at-music-btn__ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(200, 167, 106, 0.75);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+@keyframes at-music-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.at-music-btn.is-playing .at-music-btn__ring {
+  opacity: 1;
+  animation: at-music-spin 14s linear infinite;
+}
+
+.at-music-btn.is-playing {
+  background: rgba(253, 250, 245, 0.96);
+  box-shadow:
+    0 5px 16px rgba(51, 45, 43, 0.18),
+    0 0 15px rgba(200, 167, 106, 0.42);
+}
+
+.at-music-btn__icon {
+  width: 19px;
+  height: 19px;
+  display: block;
+  pointer-events: none;
+}
+
+.at-music-btn.is-playing .at-music-btn__icon--on,
+.at-music-btn.is-paused .at-music-btn__icon--off {
+  display: block;
+}
+
+.at-music-btn.is-playing .at-music-btn__icon--off,
+.at-music-btn.is-paused .at-music-btn__icon--on {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .at-music-btn {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+  }
+
+  .at-music-btn__icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #PAGES_CONTAINER,
+  .at-music-btn,
+  .at-music-btn__ring {
+    transition: none !important;
+    animation: none !important;
   }
 }
