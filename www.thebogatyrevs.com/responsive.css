@@ -789,6 +789,28 @@ body[data-page="home-1"][data-env-state="closed"] #comp-mgtyhj99:hover .env-seal
   opacity: 1;
 }
 
+/* Strict zero-flash closed state: inner photo & open pocket cannot paint on initial render */
+body[data-page="home-1"][data-env-state="closed"] .env-flap-3d {
+  transform: rotateX(0deg);
+  transition: none !important;
+}
+
+body[data-page="home-1"][data-env-state="closed"] .env-pocket-window,
+body[data-page="home-1"][data-env-state="closed"] .env-flap-back {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: none !important;
+}
+
+body[data-page="home-1"][data-env-state="opening"] .env-pocket-window,
+body[data-page="home-1"][data-env-state="open"] .env-pocket-window,
+body[data-page="home-1"][data-env-state="closing"] .env-pocket-window,
+body[data-page="home-1"][data-env-state="opening"] .env-flap-back,
+body[data-page="home-1"][data-env-state="open"] .env-flap-back,
+body[data-page="home-1"][data-env-state="closing"] .env-flap-back {
+  visibility: visible;
+}
+
 /* Open & Opening states: flap swings forward (+Z) and up (0deg -> 180deg), revealing upright inner photo */
 body[data-page="home-1"][data-env-state="opening"] .env-flap-3d,
 body[data-page="home-1"][data-env-state="open"] .env-flap-3d {
@@ -851,7 +873,18 @@ body[data-page="home-1"][data-env-state] [data-env-card] {
   -webkit-mask-image: none !important;
 }
 
-body[data-page="home-1"][data-env-state="closed"] [data-env-card] {
+body[data-page="home-1"][data-env-state="closed"] [data-env-card],
+body[data-page="home-1"][data-env-state="closed"] #comp-mgtyqczw,
+body[data-page="home-1"][data-env-state="closed"] #comp-mgtzh08p,
+body[data-page="home-1"][data-env-state="closed"] #comp-mgu01y2i,
+body[data-page="home-1"][data-env-state="closed"] #comp-mgu02vjz,
+body[data-page="home-1"][data-env-state="closed"] #comp-mgtzlj5s,
+body[data-page="home-1"][data-env-state="closed"] #comp-mgu050mr,
+body[data-page="home-1"][data-env-state="closed"] #comp-mgtzomeb,
+body[data-page="home-1"][data-env-state="closed"] #comp-mhr84a05,
+body[data-page="home-1"][data-env-state="closed"] #comp-mgtzudly,
+body[data-page="home-1"][data-env-state="closed"] #comp-mgu06nhp,
+body[data-page="home-1"][data-env-state="closed"] #comp-mgtzwmwz {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;

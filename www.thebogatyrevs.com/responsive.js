@@ -457,38 +457,40 @@
       pre.src = url;
     });
 
-    // Replace static envelope image with two-sided 3D hinged envelope assembly
+    // Reuse server/static-rendered .env-rig when already present (zero flash & zero image re-decode)
     var innerSlot = envelope.querySelector('[data-testid="linkElement"]') || envelope;
-    innerSlot.innerHTML =
-      '<div class="env-rig" aria-hidden="true">' +
-        '<div class="env-body">' +
-          '<div class="env-closed-title">' +
-            '<img class="env-closed-title-img" src="' + CLOSED_TITLE_SRC + '" alt="" decoding="sync" />' +
-          '</div>' +
-          '<div class="env-closed-pocket">' +
-            '<img class="env-closed-pocket-img" src="assets/closed-envelope.png" alt="" decoding="sync" />' +
-          '</div>' +
-          '<div class="env-pocket-window">' +
-            '<img class="env-pocket-open-img" src="assets/open-envelope.png?v=5" alt="" decoding="sync" />' +
-          '</div>' +
-          '<div class="env-flap-3d">' +
-            '<div class="env-flap-face env-flap-front">' +
-              '<img class="env-flap-front-img" src="assets/closed-envelope.png" alt="" decoding="sync" />' +
-              '<span class="env-flap-tip-patch"></span>' +
+    if (!innerSlot.querySelector('.env-rig')) {
+      innerSlot.innerHTML =
+        '<div class="env-rig" aria-hidden="true">' +
+          '<div class="env-body">' +
+            '<div class="env-closed-title">' +
+              '<img class="env-closed-title-img" fetchpriority="high" src="' + CLOSED_TITLE_SRC + '" alt="" decoding="sync" />' +
             '</div>' +
-            '<div class="env-flap-face env-flap-back">' +
-              '<img class="env-flap-back-img" src="assets/open-envelope.png?v=5" alt="" decoding="sync" />' +
+            '<div class="env-closed-pocket">' +
+              '<img class="env-closed-pocket-img" fetchpriority="high" src="assets/closed-envelope.png" alt="" decoding="sync" />' +
+            '</div>' +
+            '<div class="env-pocket-window">' +
+              '<img class="env-pocket-open-img" src="assets/open-envelope.png?v=5" alt="" decoding="sync" />' +
+            '</div>' +
+            '<div class="env-flap-3d">' +
+              '<div class="env-flap-face env-flap-front">' +
+                '<img class="env-flap-front-img" fetchpriority="high" src="assets/closed-envelope.png" alt="" decoding="sync" />' +
+                '<span class="env-flap-tip-patch"></span>' +
+              '</div>' +
+              '<div class="env-flap-face env-flap-back">' +
+                '<img class="env-flap-back-img" src="assets/open-envelope.png?v=5" alt="" decoding="sync" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="env-seal-glow"></div>' +
+            '<div class="env-seal-pin">' +
+              '<img class="env-seal-pin-img" fetchpriority="high" src="assets/closed-envelope.png" alt="" decoding="sync" />' +
+            '</div>' +
+            '<div class="env-closed-cta">' +
+              '<img class="env-closed-cta-img" src="' + CLOSED_CTA_SRC + '" alt="" decoding="sync" />' +
             '</div>' +
           '</div>' +
-          '<div class="env-seal-glow"></div>' +
-          '<div class="env-seal-pin">' +
-            '<img class="env-seal-pin-img" src="assets/closed-envelope.png" alt="" decoding="sync" />' +
-          '</div>' +
-          '<div class="env-closed-cta">' +
-            '<img class="env-closed-cta-img" src="' + CLOSED_CTA_SRC + '" alt="" decoding="sync" />' +
-          '</div>' +
-        '</div>' +
-      '</div>';
+        '</div>';
+    }
 
     // Accessible toggle semantics
     envelope.setAttribute('role', 'button');
@@ -1293,6 +1295,8 @@
 
           if (nextPage === 'home-1') {
             window.__atSoftNavReturn = Boolean(window.__atEnvelopeOpened && prevPage && prevPage !== 'home-1');
+            document.body.dataset.envState = window.__atSoftNavReturn ? 'open' : 'closed';
+            delete document.body.dataset.envPhase;
           } else {
             delete document.body.dataset.envState;
             delete document.body.dataset.envPhase;
