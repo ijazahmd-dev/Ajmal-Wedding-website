@@ -248,7 +248,7 @@ body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #bgLay
 body[data-page="home-1"][data-env-state="opening"],
 body[data-page="home-1"][data-env-state="opening"] #bgLayers_pageBackground_u1e76 .ayCf9D,
 body[data-page="home-1"][data-env-state="opening"] #bgLayers_comp-mgtyd42f .ayCf9D {
-  transition: background-color 1.5s cubic-bezier(0.37, 0, 0.22, 1) 0.14s;
+  transition: background-color 1.05s cubic-bezier(0.37, 0, 0.22, 1) 0s;
 }
 
 body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"],
@@ -309,10 +309,13 @@ body[data-page="home-1"][data-env-state] #comp-mgtyhj99 {
   visibility: visible !important;
 }
 
+body[data-page="home-1"][data-env-state] #comp-mgtyhj99:focus,
+body[data-page="home-1"][data-env-state] #comp-mgtyhj99:focus-visible,
+body[data-page="home-1"][data-env-state] #comp-mgtyhj99:focus .env-rig,
 body[data-page="home-1"][data-env-state] #comp-mgtyhj99:focus-visible .env-rig {
-  outline: 2px solid rgba(140, 101, 28, 0.55);
-  outline-offset: 8px;
-  border-radius: 6px;
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 body[data-page="home-1"][data-env-state="opening"] #comp-mgtyhj99,
@@ -421,14 +424,15 @@ body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-c
     translate 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.72s;
 }
 
-/* Envelope pocket body mapped strictly to open-envelope.png y=460..1236 (62.18% of 1248) */
+/* Envelope pocket body mapped strictly to open-envelope.png y=460..1236 (62.18% of 1248).
+   Keep transform-style: flat here so z-index strictly layers pocket < flap < intact gold seal (no 3D Z-slice!). */
 .env-body {
   position: absolute;
   left: 0;
   width: 100%;
   top: 36.86%;
   height: 62.18%;
-  transform-style: preserve-3d;
+  transform-style: flat;
 }
 
 /* Closed envelope white body aligned pixel-exact to .env-body
@@ -438,10 +442,9 @@ body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-c
   inset: 0;
   z-index: 1;
   opacity: 1;
-  transform: translateZ(-2px);
   pointer-events: none;
   overflow: visible;
-  transition: opacity 0.34s ease 0.24s;
+  transition: opacity 0.42s ease 0.14s;
   will-change: opacity;
 }
 
@@ -467,9 +470,8 @@ body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-c
   z-index: 2;
   overflow: hidden;
   opacity: 0;
-  transform: translateZ(-1px);
   pointer-events: none;
-  transition: opacity 0.32s ease 0.06s;
+  transition: opacity 0.42s ease 0.06s;
   will-change: opacity;
 }
 
@@ -563,13 +565,12 @@ body[data-page="home-1"][data-env-state="closing"] .env-flap-tip-patch {
   -webkit-user-drag: none;
 }
 
-/* Pinned intact gold "A&T" wax seal on the closed envelope (crossfades to open seal mid-swing) */
+/* Pinned intact gold "A&T" wax seal on the closed envelope (strictly above flap via z-index: 5) */
 .env-seal-pin {
   position: absolute;
   inset: 0;
   z-index: 5;
   opacity: 1;
-  transform: translateZ(3px);
   pointer-events: none;
   transition: opacity 0.28s ease 0.34s;
   will-change: opacity;
@@ -716,7 +717,7 @@ body[data-page="home-1"][data-env-state="closing"] [data-env-card] {
   transition:
     translate 0.68s cubic-bezier(0.55, 0.06, 0.68, 0.19) var(--env-close-delay, 0ms),
     scale 0.68s cubic-bezier(0.55, 0.06, 0.68, 0.19) var(--env-close-delay, 0ms),
-    opacity 0.42s ease-in calc(var(--env-close-delay, 0ms) + 220ms);
+    opacity 0.36s ease-in calc(var(--env-close-delay, 0ms) + 120ms);
 }
 
 body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] [data-env-card] {
