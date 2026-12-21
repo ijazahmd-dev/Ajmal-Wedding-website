@@ -293,7 +293,8 @@ body[data-page="index"] #comp-l2isluew {
   body[data-page="home-1"] [data-env-card],
   body[data-page="home-1"] #SITE_FOOTER,
   body[data-page="home-1"] #bgLayers_pageBackground_u1e76 .ayCf9D,
-  body[data-page="home-1"] #bgLayers_comp-mgtyd42f .ayCf9D {
+  body[data-page="home-1"] #bgLayers_comp-mgtyd42f .ayCf9D,
+  body[data-page="home-1"] #comp-mgtyd42f {
     transition: none !important;
   }
 }
@@ -399,23 +400,99 @@ body[data-page="home-1"][data-env-state="closing"] #comp-mgtyhj99 {
   cursor: default;
 }
 
-/* Keep the viewport neatly framed on the closed envelope without shifting layout */
-html:has(body[data-page="home-1"][data-env-state]) {
-  scrollbar-gutter: stable;
-}
-
-html:has(body[data-page="home-1"][data-env-state="closed"]) {
-  scrollbar-color: rgba(255, 255, 255, 0.22) #332d2b;
-}
-
+/* Keep the closed viewport locked to exactly 100dvh with zero scrollbar or excess space */
+html:has(body[data-page="home-1"][data-env-state="closed"]),
 body[data-page="home-1"][data-env-state="closed"] {
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
   overflow: hidden !important;
+  scrollbar-gutter: auto !important;
+}
+
+body[data-page="home-1"][data-env-state="closed"] #SITE_FOOTER {
+  display: none !important;
+}
+
+/* Remove Wix negative grid margin and keep envelope completely below the navbar */
+body[data-page="home-1"][data-env-state] #comp-mgtyd42f {
+  margin-top: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 0.96s cubic-bezier(0.37, 0, 0.22, 1);
+  will-change: transform;
+}
+
+body[data-page="home-1"][data-env-state] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"] {
+  margin-top: 0 !important;
+}
+
+body[data-page="home-1"][data-env-state="open"] #comp-mgtyd42f {
+  will-change: auto;
 }
 
 @media (min-width: 768px) {
-  /* Static subtle upward offset shared across ALL states so closed title+envelope+CTA fit 820px height cleanly with 0px shift */
   body[data-page="home-1"][data-env-state] #comp-mgtyd42f {
-    margin-top: -42px !important;
+    padding-top: 28px !important;
+    box-sizing: border-box !important;
+    /* Vertical midpoint of closed composition (title + envelope + CTA: 26..715 inside #comp-mgtyhj99 + 28px top padding = 398.5px) */
+    transform-origin: 50% 398.5px;
+  }
+
+  /* Center #comp-mgtyhj99 (582px wide) cleanly across desktop & tablet without overflow */
+  body[data-page="home-1"][data-env-state] [data-mesh-id="comp-mgtyd42finlineContent-gridContainer"]>[id="comp-mgtyhj99"],
+  body[data-page="home-1"][data-env-state] #comp-mgtyhj99 {
+    left: 0 !important;
+    margin-left: calc(50% - 291px) !important;
+  }
+
+  /* Center the closed composition cleanly in 100dvh (129px hidden header + 398.5px midpoint = 527.5px) */
+  body[data-page="home-1"][data-env-state="closed"] #comp-mgtyd42f,
+  body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #comp-mgtyd42f {
+    transform: translate3d(0, calc(50dvh - 527.5px), 0) scale(1);
+  }
+}
+
+@media (min-width: 768px) and (max-height: 860px) {
+  body[data-page="home-1"][data-env-state="closed"] #comp-mgtyd42f,
+  body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #comp-mgtyd42f {
+    transform: translate3d(0, calc(50dvh - 527.5px), 0) scale(0.92);
+  }
+}
+
+@media (min-width: 768px) and (max-height: 760px) {
+  body[data-page="home-1"][data-env-state="closed"] #comp-mgtyd42f,
+  body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #comp-mgtyd42f {
+    transform: translate3d(0, calc(50dvh - 527.5px), 0) scale(0.82);
+  }
+}
+
+@media (min-width: 768px) and (max-height: 660px) {
+  body[data-page="home-1"][data-env-state="closed"] #comp-mgtyd42f,
+  body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #comp-mgtyd42f {
+    transform: translate3d(0, calc(50dvh - 527.5px), 0) scale(0.74);
+  }
+}
+
+@media (min-width: 768px) and (max-height: 580px) {
+  body[data-page="home-1"][data-env-state="closed"] #comp-mgtyd42f,
+  body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #comp-mgtyd42f {
+    transform: translate3d(0, calc(50dvh - 527.5px), 0) scale(0.64);
+  }
+}
+
+@media (max-width: 767px) {
+  body[data-page="home-1"][data-env-state] #comp-mgtyd42f {
+    padding-top: calc(16 * var(--u)) !important;
+    box-sizing: border-box !important;
+    transform-origin: 50% calc(198 * var(--u));
+  }
+
+  /* Center closed composition in mobile 100dvh (63u hidden bar + 16u padding + 182u midpoint = 261u) */
+  body[data-page="home-1"][data-env-state="closed"] #comp-mgtyd42f,
+  body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] #comp-mgtyd42f {
+    transform: translate3d(0, calc(50dvh - 261 * var(--u)), 0) scale(1);
   }
 }
 

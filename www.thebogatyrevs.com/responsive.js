@@ -511,6 +511,14 @@
     function measureOffsets() {
       var prevState = document.body.dataset.envState;
       var prevPhase = document.body.dataset.envPhase;
+      var envSection = document.getElementById('comp-mgtyd42f');
+      var prevSecTransition = envSection ? envSection.style.transition : '';
+      var prevSecTransform = envSection ? envSection.style.transform : '';
+
+      if (envSection) {
+        envSection.style.transition = 'none';
+        envSection.style.transform = 'none';
+      }
 
       var saved = cards.map(function (el) {
         var t = el.style.translate;
@@ -539,6 +547,11 @@
         el.style.translate = saved[i].t;
         el.style.scale = saved[i].s;
       });
+
+      if (envSection) {
+        envSection.style.transform = prevSecTransform;
+        envSection.style.transition = prevSecTransition;
+      }
 
       if (prevState) document.body.dataset.envState = prevState;
       if (prevPhase) document.body.dataset.envPhase = prevPhase;
