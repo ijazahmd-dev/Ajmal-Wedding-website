@@ -156,6 +156,82 @@ body[data-page="index"] #comp-l2isluew {
     opacity: 0;
     pointer-events: none;
   }
+
+  /* Travel & Stay content flow (desktop & tablet): keeps house drawing strictly between text blocks */
+  body[data-page="travel-stay"] #comp-mgu5pwnz {
+    min-width: 0 !important;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    min-height: 0 !important;
+    padding: 80px 24px 100px !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"]>[id="comp-mgvek587"],
+  body[data-page="travel-stay"] #comp-mgvek587 {
+    position: relative !important;
+    grid-area: auto !important;
+    justify-self: center !important;
+    align-self: center !important;
+    left: 0 !important;
+    margin: 0 auto 17px !important;
+    width: 286px !important;
+    height: 94px !important;
+    flex-shrink: 0;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"]>[id="comp-mgu5pwo28"],
+  body[data-page="travel-stay"] #comp-mgu5pwo28 {
+    position: relative !important;
+    grid-area: auto !important;
+    justify-self: center !important;
+    align-self: center !important;
+    left: 0 !important;
+    margin: 0 auto 24px !important;
+    width: 100% !important;
+    max-width: 980px !important;
+    height: auto !important;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"]>[id="comp-mgvep49q"],
+  body[data-page="travel-stay"] #comp-mgvep49q {
+    position: relative !important;
+    grid-area: auto !important;
+    justify-self: center !important;
+    align-self: center !important;
+    left: 0 !important;
+    margin: 0 auto 30px !important;
+    width: 186px !important;
+    height: 84px !important;
+    flex-shrink: 0;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"]>[id="comp-mgu5pwo28-stay"],
+  body[data-page="travel-stay"] #comp-mgu5pwo28-stay {
+    position: relative !important;
+    grid-area: auto !important;
+    justify-self: center !important;
+    align-self: center !important;
+    left: 0 !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 980px !important;
+    height: auto !important;
+  }
+
+  body[data-page="travel-stay"] #comp-mgu5pwo28 p,
+  body[data-page="travel-stay"] #comp-mgu5pwo28 span,
+  body[data-page="travel-stay"] #comp-mgu5pwo28-stay p,
+  body[data-page="travel-stay"] #comp-mgu5pwo28-stay span,
+  body[data-page="travel-stay"] #comp-mgu5pwo28-stay a {
+    font-size: clamp(21px, 3.05vw, 31px) !important;
+    line-height: 1.48em !important;
+    text-align: center !important;
+  }
 }
 
 /* Mobile UI elements are hidden on desktop */
@@ -1382,46 +1458,77 @@ body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
   }
 
   body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
     min-height: 0 !important;
-    padding: 0 0 calc(36 * var(--u)) !important;
+    padding: calc(10 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u)) !important;
+    box-sizing: border-box !important;
   }
 
   body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"]>[id="comp-mgvek587"],
   body[data-page="travel-stay"] #comp-mgvek587 {
+    position: relative !important;
+    grid-area: auto !important;
     width: calc(174 * var(--u)) !important;
     height: calc(57 * var(--u)) !important;
     --width: calc(174 * var(--u)) !important;
     --height: calc(57 * var(--u)) !important;
-    left: calc(73 * var(--u)) !important;
-    margin: 0 !important;
-    justify-self: start !important;
+    left: 0 !important;
+    margin: 0 auto calc(12 * var(--u)) !important;
+    justify-self: center !important;
+    align-self: center !important;
+    flex-shrink: 0;
   }
 
   body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"]>[id="comp-mgu5pwo28"],
   body[data-page="travel-stay"] #comp-mgu5pwo28 {
-    width: calc(280 * var(--u)) !important;
-    left: calc(19 * var(--u)) !important;
-    margin: 0 0 calc(10 * var(--u)) 0 !important;
-    justify-self: start !important;
-  }
-
-  body[data-page="travel-stay"] #comp-mgu5pwo28 p,
-  body[data-page="travel-stay"] #comp-mgu5pwo28 span,
-  body[data-page="travel-stay"] #comp-mgu5pwo28 a {
-    font-size: calc(18 * var(--u)) !important;
-    line-height: 1.6em !important;
-    text-align: center !important;
+    position: relative !important;
+    grid-area: auto !important;
+    width: 100% !important;
+    max-width: calc(280 * var(--u)) !important;
+    left: 0 !important;
+    margin: 0 auto calc(22 * var(--u)) !important;
+    justify-self: center !important;
+    align-self: center !important;
   }
 
   body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"]>[id="comp-mgvep49q"],
   body[data-page="travel-stay"] #comp-mgvep49q {
+    position: relative !important;
+    grid-area: auto !important;
     width: calc(110 * var(--u)) !important;
     height: calc(48 * var(--u)) !important;
     --width: calc(110 * var(--u)) !important;
     --height: calc(48 * var(--u)) !important;
-    left: calc(106 * var(--u)) !important;
-    margin: calc(148 * var(--u)) 0 calc(10 * var(--u)) 0 !important;
-    justify-self: start !important;
+    left: 0 !important;
+    margin: 0 auto calc(24 * var(--u)) !important;
+    justify-self: center !important;
+    align-self: center !important;
+    flex-shrink: 0;
+  }
+
+  body[data-page="travel-stay"] [data-mesh-id="comp-mgu5pwnzinlineContent-gridContainer"]>[id="comp-mgu5pwo28-stay"],
+  body[data-page="travel-stay"] #comp-mgu5pwo28-stay {
+    position: relative !important;
+    grid-area: auto !important;
+    width: 100% !important;
+    max-width: calc(280 * var(--u)) !important;
+    left: 0 !important;
+    margin: 0 auto !important;
+    justify-self: center !important;
+    align-self: center !important;
+  }
+
+  body[data-page="travel-stay"] #comp-mgu5pwo28 p,
+  body[data-page="travel-stay"] #comp-mgu5pwo28 span,
+  body[data-page="travel-stay"] #comp-mgu5pwo28 a,
+  body[data-page="travel-stay"] #comp-mgu5pwo28-stay p,
+  body[data-page="travel-stay"] #comp-mgu5pwo28-stay span,
+  body[data-page="travel-stay"] #comp-mgu5pwo28-stay a {
+    font-size: calc(18 * var(--u)) !important;
+    line-height: 1.6em !important;
+    text-align: center !important;
   }
 
   /* ------------------------------------------------------------------------

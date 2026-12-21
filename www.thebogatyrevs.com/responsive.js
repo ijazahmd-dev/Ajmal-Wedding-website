@@ -63,11 +63,6 @@
       href: 'https://inquisitive-jalebi-f63813.netlify.app/?g=Ajmal&b=Thasni&v=Galaxy+auditorium&a=Randathani%2CKottakkal&d=2026-12-31&t=10%3A00am+To+3%3A00pm&hj=Rajab+21+1448&p=7558882225&m=https%3A%2F%2Fshare.google%2FMjLjLdrDYw6ApZWeu&q=In+the+name+of+Allah%2C+the+Most+Gracious%2C+the+Most+Merciful&th=burgundy&pt=floral&fs=romantic',
       external: true,
     },
-    {
-      label: 'REGISTRY',
-      href: 'https://www.myregistry.com/wedding-registry/mercedes-cabrera-and-yunadi-bogatyrev-/5000326',
-      external: true,
-    },
     { label: 'SCHEDULE', href: resolvePageUrl('schedule-1.html'), external: false },
   ];
 
