@@ -720,12 +720,17 @@
     }
 
     var CARD_CONFIG = [
-      { id: 'comp-mgtzlj5s', theme: 'dark', cls: 'ic-card--details' },
-      { id: 'comp-mgtzomeb', theme: 'light', cls: 'ic-card--invite' },
-      { id: 'comp-mhr84a05', theme: 'light', cls: 'ic-card--schedule' },
-      { id: 'comp-mgtzudly', theme: 'light', cls: 'ic-card--party' },
-      { id: 'comp-mgtzwmwz', theme: 'dark', cls: 'ic-card--venue' },
+      { id: 'comp-mgtzlj5s', theme: 'dark', cls: 'ic-card--details', hasBadge: false },
+      { id: 'comp-mgtzomeb', theme: 'light', cls: 'ic-card--invite', hasBadge: false },
+      { id: 'comp-mhr84a05', theme: 'light', cls: 'ic-card--schedule', hasBadge: false },
+      { id: 'comp-mgtzudly', theme: 'light', cls: 'ic-card--party', hasBadge: true },
+      { id: 'comp-mgtzwmwz', theme: 'dark', cls: 'ic-card--venue', hasBadge: true },
     ];
+
+    var BADGE_ARROW_SVG =
+      '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">' +
+      '<path d="M4.5 11.5L11.5 4.5M6.2 4.5H11.5V9.8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
 
     var hintStorageKey = 'at_card_hint_seen_v2';
     var hintAlreadyShown = false;
@@ -745,6 +750,14 @@
       card.dataset.icReady = '1';
       card.classList.add('ic-card', 'ic-theme--' + cfg.theme, cfg.cls);
       link.classList.add('ic-link');
+
+      if (cfg.hasBadge) {
+        var badge = document.createElement('span');
+        badge.className = 'ic-corner-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.innerHTML = BADGE_ARROW_SVG;
+        link.appendChild(badge);
+      }
 
       bindPressFeedback(link, card);
       entries.push({ card: card, link: link, entered: false, hinted: false });

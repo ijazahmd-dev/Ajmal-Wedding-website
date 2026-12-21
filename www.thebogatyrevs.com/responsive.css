@@ -2022,15 +2022,119 @@ body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
   filter: drop-shadow(0 0 14px rgba(176, 146, 98, 0.46)) drop-shadow(0 4px 12px rgba(51, 45, 43, 0.18));
 }
 
+/* Always-visible circular arrow indicators inside ONLY Wedding Party & Wedding Venue */
+.ic-corner-badge {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 5px rgba(51, 45, 43, 0.18);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.ic-corner-badge svg {
+  display: block;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Wedding Party (light pinned note, tilted ~+15deg inside PNG -> aligned with note angle) */
+.ic-card--party .ic-corner-badge {
+  left: 69.5%;
+  top: 75.5%;
+  background: #332d2b;
+  color: #fdfbf7;
+  border: 1.2px solid #d4b882;
+  transform: translate(-50%, -50%) rotate(15deg);
+}
+
+/* Wedding Venue (dark ornate plaque, straight inside matte black frame) */
+.ic-card--venue .ic-corner-badge {
+  left: 74.5%;
+  top: 69.5%;
+  background: #faf7f2;
+  color: #332d2b;
+  border: 1.2px solid #c8a76a;
+}
+
+/* Subtle touch/press feedback on the circular indicators */
+.ic-card--party.is-pressed .ic-corner-badge,
+.ic-card--party .ic-link:active .ic-corner-badge {
+  transform: translate(-50%, -50%) rotate(15deg) scale(1.07);
+  box-shadow: 0 3px 8px rgba(51, 45, 43, 0.24);
+}
+
+.ic-card--venue.is-pressed .ic-corner-badge,
+.ic-card--venue .ic-link:active .ic-corner-badge {
+  transform: translate(-50%, -50%) scale(1.07);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+
+.ic-card.is-pressed .ic-corner-badge svg,
+.ic-card .ic-link:active .ic-corner-badge svg {
+  transform: translate3d(1px, -1px, 0);
+}
+
+@media (min-width: 768px) {
+  .ic-card--party .ic-corner-badge {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ic-card--party .ic-corner-badge svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .ic-card--venue .ic-corner-badge {
+    width: 26px;
+    height: 26px;
+  }
+
+  .ic-card--venue .ic-corner-badge svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ic-card--party .ic-corner-badge,
+  .ic-card--venue .ic-corner-badge {
+    width: calc(18 * var(--u));
+    height: calc(18 * var(--u));
+  }
+
+  .ic-card--party .ic-corner-badge svg,
+  .ic-card--venue .ic-corner-badge svg {
+    width: calc(8.5 * var(--u));
+    height: calc(8.5 * var(--u));
+  }
+}
+
 /* Respect prefers-reduced-motion accessibility preference */
 @media (prefers-reduced-motion: reduce) {
   .ic-card .ic-link,
   .ic-card .ic-link.ic-pending,
   .ic-card .ic-link.ic-entered,
+  .ic-corner-badge,
+  .ic-corner-badge svg,
   .ic-map-btn {
     transition: none !important;
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .ic-card--party .ic-corner-badge {
+    transform: translate(-50%, -50%) rotate(15deg) !important;
+  }
+
+  .ic-card--venue .ic-corner-badge {
+    transform: translate(-50%, -50%) !important;
   }
 }
