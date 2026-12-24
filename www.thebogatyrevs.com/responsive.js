@@ -435,8 +435,8 @@
     // Preload envelope + title/CTA + every card image eagerly so transitions never hitch or pop in
     var preloadUrls = [
       'assets/closed-envelope.png',
-      'assets/open-envelope.png?v=5',
-      'assets/footer-banner.png',
+      'assets/open-envelope.png?v=7',
+      'assets/footer-banner-illustrated.jpg?v=2',
       CLOSED_TITLE_SRC,
       CLOSED_CTA_SRC,
     ];
@@ -470,7 +470,7 @@
               '<img class="env-closed-pocket-img" fetchpriority="high" src="assets/closed-envelope.png" alt="" decoding="sync" />' +
             '</div>' +
             '<div class="env-pocket-window">' +
-              '<img class="env-pocket-open-img" src="assets/open-envelope.png?v=5" alt="" decoding="sync" />' +
+              '<img class="env-pocket-open-img" src="assets/open-envelope.png?v=7" alt="" decoding="sync" />' +
             '</div>' +
             '<div class="env-flap-3d">' +
               '<div class="env-flap-face env-flap-front">' +
@@ -478,7 +478,7 @@
                 '<span class="env-flap-tip-patch"></span>' +
               '</div>' +
               '<div class="env-flap-face env-flap-back">' +
-                '<img class="env-flap-back-img" src="assets/open-envelope.png?v=5" alt="" decoding="sync" />' +
+                '<img class="env-flap-back-img" src="assets/open-envelope.png?v=7" alt="" decoding="sync" />' +
               '</div>' +
             '</div>' +
             '<div class="env-seal-glow"></div>' +
@@ -1304,6 +1304,18 @@
 
           // Replace only <main id="PAGES_CONTAINER"> so <audio> & floating button never restart
           mainEl.innerHTML = nextMain.innerHTML;
+
+          // Sync page-specific footer banner image without interrupting persistent audio
+          var curFooterImg = document.getElementById('img_comp-mgtwyxyx');
+          var nextFooterImg = nextDoc.getElementById('img_comp-mgtwyxyx');
+          if (curFooterImg && nextFooterImg) {
+            curFooterImg.setAttribute('src', nextFooterImg.getAttribute('src') || '');
+            curFooterImg.setAttribute('srcset', nextFooterImg.getAttribute('srcset') || nextFooterImg.getAttribute('srcSet') || '');
+            curFooterImg.setAttribute('alt', nextFooterImg.getAttribute('alt') || '');
+            curFooterImg.setAttribute('width', nextFooterImg.getAttribute('width') || '');
+            curFooterImg.setAttribute('height', nextFooterImg.getAttribute('height') || '');
+            curFooterImg.setAttribute('style', nextFooterImg.getAttribute('style') || '');
+          }
 
           if (pushHistory) {
             window.history.pushState({ atSoftNav: true }, '', parsedUrl.pathname + parsedUrl.search + parsedUrl.hash);

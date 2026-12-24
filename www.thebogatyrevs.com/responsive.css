@@ -146,6 +146,38 @@ body[data-page="index"] #comp-l2isluew {
     object-fit: cover !important;
   }
 
+  /* Illustrated gratitude footer banner on Home & Schedule (preserve full 2000x666 aspect ratio) */
+  body[data-page="home-1"] #SITE_FOOTER,
+  body[data-page="schedule-1"] #SITE_FOOTER {
+    background: #ffffff !important;
+    border: 0 !important;
+    border-top: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body[data-page="home-1"] [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"]>[id="comp-mgtwyxyx"],
+  body[data-page="home-1"] #comp-mgtwyxyx,
+  body[data-page="schedule-1"] [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"]>[id="comp-mgtwyxyx"],
+  body[data-page="schedule-1"] #comp-mgtwyxyx {
+    width: 100% !important;
+    max-width: 1440px !important;
+    height: auto !important;
+    aspect-ratio: 2000 / 666 !important;
+    --width: 100% !important;
+    --height: auto !important;
+    left: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  body[data-page="home-1"] #comp-mgtwyxyx img,
+  body[data-page="schedule-1"] #comp-mgtwyxyx img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: 50% 50% !important;
+  }
+
   /* Smooth hide-on-scroll-down / reveal-at-top desktop navbar */
   body:not([data-page="index"]) #SITE_HEADER {
     position: sticky !important;
@@ -1204,6 +1236,38 @@ body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
 
   #comp-mgtwyxyx img {
     object-fit: cover !important;
+  }
+
+  /* Illustrated gratitude footer banner on Home & Schedule (mobile: full width, zero crop) */
+  body[data-page="home-1"] #SITE_FOOTER,
+  body[data-page="schedule-1"] #SITE_FOOTER {
+    background: #ffffff !important;
+    border: 0 !important;
+    border-top: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body[data-page="home-1"] [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"]>[id="comp-mgtwyxyx"],
+  body[data-page="home-1"] #comp-mgtwyxyx,
+  body[data-page="schedule-1"] [data-mesh-id="SITE_FOOTERinlineContent-gridContainer"]>[id="comp-mgtwyxyx"],
+  body[data-page="schedule-1"] #comp-mgtwyxyx {
+    width: 100% !important;
+    min-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 2000 / 666 !important;
+    --width: 100% !important;
+    --height: auto !important;
+    left: 0 !important;
+    margin: 0 !important;
+  }
+
+  body[data-page="home-1"] #comp-mgtwyxyx img,
+  body[data-page="schedule-1"] #comp-mgtwyxyx img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: 50% 50% !important;
   }
 
   /* ------------------------------------------------------------------------
