@@ -434,8 +434,8 @@
 
     // Preload envelope + title/CTA + every card image eagerly so transitions never hitch or pop in
     var preloadUrls = [
-      'assets/closed-envelope.png',
-      'assets/open-envelope.png?v=7',
+      'assets/closed-envelope.png?v=2',
+      'assets/open-envelope.png?v=9',
       'assets/footer-banner-illustrated.jpg?v=2',
       CLOSED_TITLE_SRC,
       CLOSED_CTA_SRC,
@@ -467,23 +467,23 @@
               '<img class="env-closed-title-img" fetchpriority="high" src="' + CLOSED_TITLE_SRC + '" alt="" decoding="sync" />' +
             '</div>' +
             '<div class="env-closed-pocket">' +
-              '<img class="env-closed-pocket-img" fetchpriority="high" src="assets/closed-envelope.png" alt="" decoding="sync" />' +
+              '<img class="env-closed-pocket-img" fetchpriority="high" src="assets/closed-envelope.png?v=2" alt="" decoding="sync" />' +
             '</div>' +
             '<div class="env-pocket-window">' +
-              '<img class="env-pocket-open-img" src="assets/open-envelope.png?v=7" alt="" decoding="sync" />' +
+              '<img class="env-pocket-open-img" src="assets/open-envelope.png?v=9" alt="" decoding="sync" />' +
             '</div>' +
             '<div class="env-flap-3d">' +
               '<div class="env-flap-face env-flap-front">' +
-                '<img class="env-flap-front-img" fetchpriority="high" src="assets/closed-envelope.png" alt="" decoding="sync" />' +
+                '<img class="env-flap-front-img" fetchpriority="high" src="assets/closed-envelope.png?v=2" alt="" decoding="sync" />' +
                 '<span class="env-flap-tip-patch"></span>' +
               '</div>' +
               '<div class="env-flap-face env-flap-back">' +
-                '<img class="env-flap-back-img" src="assets/open-envelope.png?v=7" alt="" decoding="sync" />' +
+                '<img class="env-flap-back-img" src="assets/open-envelope.png?v=9" alt="" decoding="sync" />' +
               '</div>' +
             '</div>' +
             '<div class="env-seal-glow"></div>' +
             '<div class="env-seal-pin">' +
-              '<img class="env-seal-pin-img" fetchpriority="high" src="assets/closed-envelope.png" alt="" decoding="sync" />' +
+              '<img class="env-seal-pin-img" fetchpriority="high" src="assets/closed-envelope.png?v=2" alt="" decoding="sync" />' +
             '</div>' +
             '<div class="env-closed-cta">' +
               '<img class="env-closed-cta-img" src="' + CLOSED_CTA_SRC + '" alt="" decoding="sync" />' +

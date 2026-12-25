@@ -726,7 +726,7 @@ body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-c
 /* Outer white paper flap face (visible from 0deg to -90deg) */
 .env-flap-front {
   transform: rotateX(0deg) translateZ(1px);
-  clip-path: polygon(0% 0%, 100% 0%, 100% 24%, 97% 32%, 52% 99%, 48% 99%, 3% 32%, 0% 24%);
+  clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
 }
 
 .env-flap-front-img {
@@ -741,17 +741,9 @@ body[data-page="home-1"][data-env-state="closing"][data-env-phase="flap"] .env-c
   -webkit-user-drag: none;
 }
 
-/* Clean soft-paper cover over the wax smudge at the flap tip (only visible once moving) */
+/* Clean soft-paper cover over the wax smudge at the flap tip (not needed on redesigned envelope) */
 .env-flap-tip-patch {
-  position: absolute;
-  left: 38.5%;
-  width: 23%;
-  bottom: 0;
-  height: 30%;
-  background: radial-gradient(ellipse at 50% 82%, #e5e5e5 0%, #eaeaea 66%, rgba(234, 234, 234, 0) 100%);
-  opacity: 0;
-  transition: opacity 0.08s linear;
-  pointer-events: none;
+  display: none;
 }
 
 body[data-page="home-1"][data-env-state="opening"] .env-flap-tip-patch,
@@ -795,7 +787,7 @@ body[data-page="home-1"][data-env-state="closing"] .env-flap-tip-patch {
   width: 126.855%;
   height: 103.939%;
   max-width: none !important;
-  clip-path: ellipse(8.2% 16.0% at 49.4% 57.6%);
+  clip-path: ellipse(7.2% 13.3% at 49.31% 57.22%);
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
