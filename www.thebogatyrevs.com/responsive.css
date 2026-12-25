@@ -2124,6 +2124,18 @@ body[data-page="home-1"][data-env-state="open"] #SITE_FOOTER {
   animation: ic-glow-hint-light 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
 }
 
+/* Remove cream/yellow glow & halo ONLY from "The Wedding Venue" card so it blends seamlessly */
+.ic-card.ic-card--venue,
+.ic-card.ic-card--venue .ic-link,
+.ic-card.ic-card--venue .ic-link.ic-hint,
+.ic-card.ic-card--venue .ic-link:hover,
+.ic-card.ic-card--venue .ic-link:active,
+.ic-card.ic-card--venue.is-pressed .ic-link {
+  filter: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
 /* Matching subtle glow + tactile tap feedback on Details page Map button */
 .ic-map-btn {
   touch-action: manipulation;
